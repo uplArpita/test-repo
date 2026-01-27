@@ -11,7 +11,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="w-full bg-[#02005A] py-3 px-6">
+      <header className="w-full bg-[#0000A0] py-3 px-6">
         <div className="max-w-[1400px] mx-auto bg-white rounded-full h-[50px] md:h-[64px] flex items-center justify-between px-6 shadow-sm">
 
           {/* Left */}
