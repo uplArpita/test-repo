@@ -62,7 +62,7 @@ const CustomerPrice = () => {
 
         {/* Card */}
         <div className="mt-12 flex justify-center">
-          <div className="relative w-full max-w-[900px] bg-white rounded-2xl shadow-lg border grid md:grid-cols-2 overflow-hidden">
+          <div className="relative w-full max-w-[900px] bg-white rounded-2xl shadow-lg border border-gray-200 grid md:grid-cols-2 overflow-hidden">
 
             {/* Ribbon */}
             <div className="absolute top-0 right-0">
@@ -116,7 +116,7 @@ const CustomerPrice = () => {
             </div>
 
             {/* Right */}
-            <div className="p-8 md:p-10 border-t md:border-t-0 md:border-l">
+            <div className="p-8 md:p-10 border-gray-200 border-t md:border-t-0 md:border-l">
               <h4 className={`${PlusJakartaSans.className} font-bold text-[20px] text-[#0C0435]`}>
                 What’s Included:
               </h4>

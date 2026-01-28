@@ -2,20 +2,23 @@ import Image from "next/image"
 import { FiWifiOff, FiSquare, FiClock } from "react-icons/fi"
 import crewuse from "../../../public/Image/crewuse.png"
 import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts"
+import icon1 from "../../../public/Image/icon1.png"
+import icon2 from "../../../public/Image/icon2.png"
+import icon3 from "../../../public/Image/icon3.png"
 
 const features = [
   {
-    icon: <FiWifiOff className="text-white text-xl" />,
+    icon: icon1,
     title: "Works Offline",
     desc: "No signal at the job site? No problem. Everything syncs when you’re back in range.",
   },
   {
-    icon: <FiSquare className="text-white text-xl" />,
+    icon: icon2,
     title: "Big Buttons for Real Work",
     desc: "Designed for gloves and bright sunlight. Tap, don’t type.",
   },
   {
-    icon: <FiClock className="text-white text-xl" />,
+    icon: icon3,
     title: "2-Minute Setup",
     desc: "Download, log in, done. No training. No manual. If they can text, they can use this.",
   },
@@ -46,10 +49,16 @@ export default function CrewUses() {
             {features?.map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-4 bg-white rounded-xl shadow-sm border p-5"
+                className="flex items-start gap-4 bg-[#F8F9FC] rounded-xl shadow-sm p-5"
               >
-                <div className="w-8 lg:w-11 h-8 lg:h-11 rounded-lg bg-[#0000A0] flex items-center justify-center shrink-0">
-                  {item.icon}
+                <div className="w-9 h-9 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-lg bg-[#0000A0] flex items-center justify-center shrink-0 relative">
+                  <Image
+                    src={item.icon}
+                    alt={item.title}
+                    fill
+                    className="object-contain p-2"
+                    priority
+                  />
                 </div>
 
                 <div>
@@ -78,15 +87,15 @@ export default function CrewUses() {
           </div>
         </div>
         {/* BUTTONS */}
-            <div className="flex items-center gap-5 pt-4">
-              <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
-                BOOK A DEMO
-              </button>
+        <div className="flex items-center gap-5 pt-4">
+          <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
+            BOOK A DEMO
+          </button>
 
-              <button className={`${poppins.className} text-[#305EFF] font-bold text-[18px] flex items-center gap-1`}>
-                LEARN MORE →
-              </button>
-            </div>
+          <button className={`${poppins.className} text-[#305EFF] font-bold text-[18px] flex items-center gap-1`}>
+            LEARN MORE →
+          </button>
+        </div>
       </div>
     </section>
   )
