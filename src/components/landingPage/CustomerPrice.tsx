@@ -41,21 +41,19 @@ const CustomerPrice = () => {
           <div className="mt-6 inline-flex bg-gray-100 rounded-full p-1">
             <button
               onClick={() => setBilling("monthly")}
-              className={`${poppins.className} px-5 py-2 text-[16px] font-semibold rounded-full transition ${
-                billing === "monthly"
+              className={`${poppins.className} px-5 py-2 text-[16px] font-semibold rounded-full transition ${billing === "monthly"
                   ? "bg-[#0000A0] text-white"
                   : "text-gray-500"
-              }`}
+                }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setBilling("annual")}
-              className={`px-5 py-2 text-sm rounded-full transition ${
-                billing === "annual"
+              className={`px-5 py-2 text-sm rounded-full transition ${billing === "annual"
                   ? "bg-[#0000A0] text-white"
                   : "text-gray-500"
-              }`}
+                }`}
             >
               Annual
             </button>
@@ -65,7 +63,7 @@ const CustomerPrice = () => {
         {/* Card */}
         <div className="mt-12 flex justify-center">
           <div className="relative w-full max-w-[900px] bg-white rounded-2xl shadow-lg border grid md:grid-cols-2 overflow-hidden">
-            
+
             {/* Ribbon */}
             <div className="absolute top-0 right-0">
               <div className="w-32 h-32 overflow-hidden">
@@ -77,13 +75,19 @@ const CustomerPrice = () => {
 
             {/* Left */}
             <div className="p-8 md:p-10">
-              <h3 className={`${PlusJakartaSans.className} text-[26px] font-semibold text-[#0C0435]`}>
+              <h3 className={`${PlusJakartaSans.className} text-[20px] lg:text-[26px] font-semibold text-[#0C0435] flex items-center justify-center`}>
                 Founding Customer Rate
               </h3>
 
-              <div className="mt-4 flex items-end gap-2">
-                <span className={`${PlusJakartaSans.className} text-[30px] font-extrabold text-[#0C0435]`}>
-                  $<span className="text-[65px] font-extrabold">{PRICING[billing].price}</span>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                <span className={`${PlusJakartaSans.className} relative inline-flex text-[#0C0435]`}>
+                  <span className="absolute -top-2 left-0 text-[24px] font-extrabold">
+                    $
+                  </span>
+
+                  <span className="pl-4 text-[55px] lg:text-[65px] font-extrabold leading-none">
+                    {PRICING[billing].price}
+                  </span>
                 </span>
                 <span className={`${PlusJakartaSans.className} text-[20px] font-bold text-[#2F1C6A] mb-1`}>
                   {PRICING[billing].period}
@@ -97,7 +101,7 @@ const CustomerPrice = () => {
                 </span>
               </p>
 
-              <div className={`${PlusJakartaSans.className} mt-3 px-4 py-1 text-[20px] font-semibold bg-green-100 text-[#00C871] rounded-full flex items-center justify-center`}>
+              <div className={`${PlusJakartaSans.className} mt-3 px-4 py-1 text-[18px] lg:text-[20px] font-semibold bg-green-100 text-[#00C871] rounded-full flex items-center justify-center`}>
                 {PRICING[billing].badge}
               </div>
 

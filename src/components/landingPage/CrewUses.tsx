@@ -71,7 +71,7 @@ export default function CrewUses() {
             <Image
               src={crewuse}
               alt="App preview"
-              width={700}
+              width={500}
               height={700}
               className="relative z-10"
             />

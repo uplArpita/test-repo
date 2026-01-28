@@ -61,87 +61,97 @@ export const stepsData = [
 
 const SolveSection = () => {
     return (
-        <section className="w-full bg-[#0000A0] pt-8 md:pt-16 pb-48">
-            <div className="max-w-[2000px] mx-auto px-6">
+        <section className="relative w-full overflow-hidden bg-white">
+            {/* Slanted Blue Background */}
+            <div
+                className="absolute inset-0 bg-[#0000A0]"
+                style={{
+                    // clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)",
+                    clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 100%)",
+                }}
+            />
+            <div className="relative z-10 py-40">
+                <div className="max-w-[2000px] mx-auto px-6">
 
-                {/* Section Header */}
-                <div className="mb-10 md:mb-20 md:pl-30 lg:pl-48">
-                    <h2 className={`${PlusJakartaSans.className} text-white text-[35px] sm:text-[45px] font-extrabold`}>
-                        How CrewPather Solves It
-                    </h2>
-                    <p className={`${manrope.className} text-[#F0F0F0] text-[15px] sm:text-[18px] font-medium mt-3 max-w-xl`}>
-                        From scheduling to timesheets — everything flows smoothly in one
-                        connected workflow.
-                    </p>
-                </div>
+                    {/* Section Header */}
+                    <div className="mb-10 md:mb-20 md:pl-30 lg:pl-48">
+                        <h2 className={`${PlusJakartaSans.className} text-white text-[35px] sm:text-[45px] font-extrabold`}>
+                            How CrewPather Solves It
+                        </h2>
+                        <p className={`${manrope.className} text-[#F0F0F0] text-[15px] sm:text-[18px] font-medium mt-3 max-w-xl`}>
+                            From scheduling to timesheets — everything flows smoothly in one
+                            connected workflow.
+                        </p>
+                    </div>
 
-                {/* Steps */}
-                <div className="space-y-5">
-                    {stepsData?.map((step, index) => (
-                        <div
-                            key={index}
-                            className={`flex flex-col ${step.layout === "right"
-                                ? "md:flex-row"
-                                : "md:flex-row-reverse"
-                                } md:items-center gap-5 md:gap-16`}
-                        >
-                            {/* Text Section */}
+                    {/* Steps */}
+                    <div className="space-y-5">
+                        {stepsData?.map((step, index) => (
                             <div
-                                className={`flex-1 text-white ${step.layout === "right" ? "xl:pl-48" : "xl:pr-48"
-                                    }`}
+                                key={index}
+                                className={`flex flex-col ${step.layout === "right"
+                                    ? "md:flex-row"
+                                    : "md:flex-row-reverse"
+                                    } md:items-center gap-5 md:gap-16`}
                             >
-                                <span className={`${poppins.className} inline-block bg-[#6A5CFF] text-[11px] font-bold px-4 py-1 rounded-full mb-6`}>
-                                    {step.step}
-                                </span>
+                                {/* Text Section */}
+                                <div
+                                    className={`flex-1 text-white ${step.layout === "right" ? "xl:pl-48" : "xl:pr-48"
+                                        }`}
+                                >
+                                    <span className={`${poppins.className} inline-block bg-[#6A5CFF] text-[11px] font-bold px-4 py-1 rounded-full mb-6`}>
+                                        {step.step}
+                                    </span>
 
-                                <h3 className={`${PlusJakartaSans.className} text-[29px] lg:text-[39px] font-semibold mb-4`}>
-                                    {step.title}
-                                </h3>
+                                    <h3 className={`${PlusJakartaSans.className} text-[29px] lg:text-[39px] font-semibold mb-4`}>
+                                        {step.title}
+                                    </h3>
 
-                                <p className={`${manrope.className} text-[15px] lg:text-[22px] font-medium text-white mb-6`}>
-                                    {step.problem}
-                                </p>
-
-                                {step.description && (
-                                    <p className={`${manrope.className} text-[15px] lg:text-[22px] text-white font-medium mb-6`}>
-                                        {step.description}
+                                    <p className={`${manrope.className} text-[15px] lg:text-[22px] font-medium text-white mb-6`}>
+                                        {step.problem}
                                     </p>
-                                )}
 
-                                <ul className="space-y-4">
-                                    {step?.points?.map((point, i) => (
-                                        <li
-                                            key={i}
-                                            className={`${manrope.className} flex items-start gap-3 font-medium text-[15px] lg:text-[22px] text-white`}
-                                        >
-                                            <span className="mt-1 text-[#30CD73]">
-                                                <FiCheck size={18} />
-                                            </span>
-                                            <span>{point}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                                    {step.description && (
+                                        <p className={`${manrope.className} text-[15px] lg:text-[22px] text-white font-medium mb-6`}>
+                                            {step.description}
+                                        </p>
+                                    )}
 
-                            {/* Image Section */}
-                            <div
-                                className={`flex-1 relative px-4 sm:px-8 ${step.layout === "left" ? "xl:pl-40" : ""
-                                    }`}
-                            >
-                                <div className="relative w-full h-[450px] xl:h-[700px]">
-                                    <Image
-                                        src={step.image}
-                                        alt={step.title}
-                                        fill
-                                        className="object-contain"
-                                        priority
-                                    />
+                                    <ul className="space-y-4">
+                                        {step?.points?.map((point, i) => (
+                                            <li
+                                                key={i}
+                                                className={`${manrope.className} flex items-start gap-3 font-medium text-[15px] lg:text-[22px] text-white`}
+                                            >
+                                                <span className="mt-1 text-[#30CD73]">
+                                                    <FiCheck size={18} />
+                                                </span>
+                                                <span>{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {/* Image Section */}
+                                <div
+                                    className={`flex-1 relative px-4 sm:px-8 ${step.layout === "left" ? "xl:pl-40" : ""
+                                        }`}
+                                >
+                                    <div className="relative w-full h-[450px] xl:h-[700px]">
+                                        <Image
+                                            src={step.image}
+                                            alt={step.title}
+                                            fill
+                                            className="object-contain"
+                                            priority
+                                        />
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
 
+                </div>
             </div>
         </section>
     );
