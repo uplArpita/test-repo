@@ -70,7 +70,7 @@ const SolveSection = () => {
                     clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 100%)",
                 }}
             />
-            <div className="relative z-10 py-40">
+            <div className="relative z-10 pt-40 pb-96">
                 <div className="max-w-[2000px] mx-auto px-6">
 
                     {/* Section Header */}

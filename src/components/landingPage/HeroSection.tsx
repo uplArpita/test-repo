@@ -9,10 +9,8 @@ import { FaDiamond } from "react-icons/fa6";
 export default function HeroSection() {
   return (
     <section className="relative bg-[#0000A0] overflow-hidden px-6">
-      {/* Bottom curve */}
-      {/* <div className="absolute bottom-0 left-0 w-full h-32 bg-white rounded-t-[120%]" /> */}
 
-      <div className="relative max-w-[1400px] mx-auto pt-28 pb-36 grid grid-cols-1 lg:grid-cols-2">
+      <div className="relative max-w-[1400px] mx-auto pt-16 md:pt-28 pb-18 grid grid-cols-1 lg:grid-cols-2">
 
         {/* ================= LEFT CONTENT ================= */}
         <div className="text-white max-w-5xl">
@@ -20,23 +18,21 @@ export default function HeroSection() {
             <div className="flex items-center gap-2"><FaDiamond />Built Exclusively For Traffic Flagging Companies</div>
           </div>
 
-          <h1 className={`${PlusJakartaSans.className} text-[44px] md:text-[62px] font-extrabold leading-[66px] whitespace-nowrap`}>
+          <h1 className={`${PlusJakartaSans.className} text-[30px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] whitespace-nowrap`}>
             Stop Chasing Flaggers.
           </h1>
-          <h1 className={`${PlusJakartaSans.className} text-[44px] md:text-[62px] font-extrabold leading-[66px] text-[#FA7B1E] mt-2`}>
-            Start Running Your
-            <br />
-            Business.
+          <h1 className={`${PlusJakartaSans.className} text-[30px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] text-[#FA7B1E] xl:mt-2`}>
+            Start Running Your Business.
           </h1>
 
-          <p className={`${manrope.className} mt-6 text-[18px] font-medium text-white`}>
+          <p className={`${manrope.className} xl:mt-6 text-[12px] sm:text-[14px] md:text-[16px] xl:text-[18px] font-medium text-white`}>
             Drag-and-drop scheduling, GPS tracking, and digital
             timesheets—built for traffic control companies.
             Works offline on remote job sites.
           </p>
 
           {/* CTA */}
-          <div className="mt-8 flex items-center gap-6">
+          <div className="mt-8 md:mt-2 xl:mt-8 flex items-center gap-6">
             <button className={`${poppins.className} bg-orange-500 hover:bg-orange-600 transition text-white font-semibold px-7 py-3 rounded-full`}>
               BOOK A DEMO
             </button>

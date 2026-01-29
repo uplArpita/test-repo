@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "startdev": "next start -p 35011"
   },
   "dependencies": {
     "next": "16.1.4",

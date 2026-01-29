@@ -5,13 +5,22 @@ import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi";
 import logo from "../../../public/Image/logo.png";
 import { poppins } from "@/src/utils/fonts";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+const navItems = [
+  { label: "Home", href: "/" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+];
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
-      <header className="w-full bg-[#0000A0] py-3 px-6">
+      <header className="w-full bg-[#0000A0] py-8 px-6">
         <div className="max-w-[1400px] mx-auto bg-white rounded-full h-[50px] md:h-[64px] flex items-center justify-between px-6 shadow-sm">
 
           {/* Left */}
@@ -28,14 +37,22 @@ const Header = () => {
 
             {/* Desktop Navigation */}
             <nav className="hidden sm:flex items-center gap-4 lg:gap-8">
-              {["Home", "How It Works", "Pricing"]?.map((item) => (
-                <span
-                  key={item}
-                  className={`${poppins.className} text-[#6C6A72] text-[12px] lg:text-[16px] font-medium cursor-pointer hover:text-orange-500`}
-                >
-                  {item}
-                </span>
-              ))}
+              {navItems?.map((item) => {
+                const isActive = pathname === item.href;
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`${poppins.className}
+          text-[12px] lg:text-[16px] font-medium cursor-pointer
+          ${isActive ? "text-[#EE7200]" : "text-[#6C6A72] hover:text-orange-500"}
+        `}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
 
@@ -83,15 +100,23 @@ const Header = () => {
         </div>
 
         <nav className="flex flex-col gap-6 p-6">
-          {["Home", "How It Works", "Pricing"].map((item) => (
-            <span
-              key={item}
-              className={`${poppins.className} text-[#02005A] text-[16px] font-medium cursor-pointer`}
-              onClick={() => setOpen(false)}
-            >
-              {item}
-            </span>
-          ))}
+          {navItems?.map((item) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`${poppins.className}
+          text-[16px] font-medium cursor-pointer
+          ${isActive ? "text-[#EE7200]" : "text-[#02005A]"}
+        `}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
           <span className="text-[#02005A] font-medium">Log in</span>
 

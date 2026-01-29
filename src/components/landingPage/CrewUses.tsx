@@ -29,7 +29,7 @@ export default function CrewUses() {
     // <section className="relative overflow-hidden bg-white crew-white-angle -mt-[250px] xl:-mt-[350px] z-20">
     <section className="relative overflow-hidden bg-white">
 
-      <div className="relative max-w-[1400px] mx-auto px-6 pt-80 pb-24">
+      <div className="relative max-w-[1400px] mx-auto px-6 pb-24">
         {/* HEADING */}
         <div className="text-center ">
           <h1 className={`${PlusJakartaSans.className} text-[45px] leading-tight font-extrabold text-[#2F1C6A]`}>
