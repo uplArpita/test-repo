@@ -32,7 +32,7 @@ export default function CrewUses() {
       <div className="relative max-w-[1400px] mx-auto px-6 pb-24">
         {/* HEADING */}
         <div className="text-center ">
-          <h1 className={`${PlusJakartaSans.className} text-[45px] leading-tight font-extrabold text-[#2F1C6A]`}>
+          <h1 className={`${PlusJakartaSans.className} text-[38px] sm:text-[45px] leading-tight font-extrabold text-[#2F1C6A]`}>
             Your Crews Will Actually <br /> Use This
           </h1>
           <p className={`${manrope.className} mt-4 text-[#909193] text-[18px] max-w-[600px] mx-auto`}>

@@ -14,14 +14,14 @@ export default function HeroSection() {
 
         {/* ================= LEFT CONTENT ================= */}
         <div className="text-white max-w-5xl">
-          <div className={`${urbanist.className} max-w-md bg-[#D2EDFF] text-[16px] font-semibold text-[#0000A0] px-4 py-1.5 rounded-full mb-6`}>
+          <div className={`${urbanist.className} max-w-md bg-[#D2EDFF] text-[12px] md:text-[16px] font-semibold text-[#0000A0] px-4 py-1.5 rounded-full mb-6`}>
             <div className="flex items-center gap-2"><FaDiamond />Built Exclusively For Traffic Flagging Companies</div>
           </div>
 
-          <h1 className={`${PlusJakartaSans.className} text-[30px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] whitespace-nowrap`}>
+          <h1 className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] whitespace-nowrap`}>
             Stop Chasing Flaggers.
           </h1>
-          <h1 className={`${PlusJakartaSans.className} text-[30px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] text-[#FA7B1E] xl:mt-2`}>
+          <h1 className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] text-[#FA7B1E] xl:mt-2`}>
             Start Running Your Business.
           </h1>
 
@@ -33,7 +33,7 @@ export default function HeroSection() {
 
           {/* CTA */}
           <div className="mt-8 md:mt-2 xl:mt-8 flex items-center gap-6">
-            <button className={`${poppins.className} bg-orange-500 hover:bg-orange-600 transition text-white font-semibold px-7 py-3 rounded-full`}>
+            <button className={`${poppins.className} bg-[#EE7200] text-[14px] md:text-[18px] hover:bg-orange-600 transition text-white font-semibold px-7 py-3 rounded-full`}>
               BOOK A DEMO
             </button>
 

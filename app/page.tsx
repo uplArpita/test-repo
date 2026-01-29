@@ -29,7 +29,7 @@ export default function Home() {
         <SolveSection />
         <div className="-mt-[350px]">
           <div
-            className="bg-white min-h-[500px] "
+            className="bg-white min-h-[80px] md:min-h-[500px] "
             style={{
               clipPath:
                 "polygon(29% 0, 65% 41%, 100% 6%, 100% 100%, 0 100%, 0 69%)",
