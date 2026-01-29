@@ -47,8 +47,9 @@ export default function ROICalculator() {
   );
 
   return (
-    <section className="w-full py- bg-white">
+    <section className="w-full bg-white">
       <div className="max-w-[1400px] mx-auto px-6">
+
         {/* HEADER */}
         <div className="text-center mb-12">
           <h2 className={`${PlusJakartaSans.className} text-[45px] font-extrabold text-[#2F1C6A]`}>
@@ -60,108 +61,114 @@ export default function ROICalculator() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 p-10">
+        <div className="rounded-xl border border-gray-200 p-2 sm:p-10">
+
+          {/* GRID */}
           <div className="grid lg:grid-cols-3 gap-10 items-start">
-            {/* LEFT HEADING */}
+
+            {/* ---------------- LEFT COLUMN ---------------- */}
             <div className="lg:col-span-2">
-              <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[18px] sm:text-[25px]`}>
+              <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[20px] sm:text-[25px] mb-7`}>
                 Your Current Situation
               </h3>
-            </div>
 
-            {/* RIGHT HEADING */}
-            <div>
-              <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[20px] sm:text-[30px]`}>
-                Your Savings
-              </h3>
-            </div>
+              <div className="border border-gray-200 rounded-xl p-8">
 
-            {/* LEFT */}
-            <div className="lg:col-span-2 border border-gray-200 rounded-xl p-8">
+                <Slider
+                  label="Number of Flaggers"
+                  value={flaggers}
+                  min={10}
+                  max={120}
+                  onChange={setFlaggers}
+                />
 
-              <Slider
-                label="Number of Flaggers"
-                value={flaggers}
-                min={10}
-                max={120}
-                onChange={setFlaggers}
-              />
+                <Slider
+                  label="Hours Scheduling / Week"
+                  value={hoursPerWeek}
+                  min={5}
+                  max={40}
+                  onChange={setHoursPerWeek}
+                />
 
-              <Slider
-                label="Hours Scheduling / Week"
-                value={hoursPerWeek}
-                min={5}
-                max={40}
-                onChange={setHoursPerWeek}
-              />
+                <Slider
+                  label="Average Hourly Rate"
+                  value={hourlyRate}
+                  min={15}
+                  max={75}
+                  prefix="$"
+                  onChange={setHourlyRate}
+                />
 
-              <Slider
-                label="Average Hourly Rate"
-                value={hourlyRate}
-                min={15}
-                max={75}
-                prefix="$"
-                onChange={setHourlyRate}
-              />
-
-              {/* DONUT + VALUES */}
-              <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-10">
-                <div className="relative w-60 h-60 xl:w-80 xl:h-80">
-                  <div
-                    className="absolute inset-0 rounded-full"
-                    style={{
-                      background: `conic-gradient(#EE7200 0deg 220deg, #305EFF 220deg 360deg)`
-                    }}
-                  />
-                  <div className="absolute inset-6 xl:inset-10 bg-white rounded-full flex flex-col items-center justify-center text-center">
-                    <span className={`${urbanist.className} text-[21.15px] font-medium text-[#737373]`}>
-                      CrewPather
-                    </span>
-                    <span className={`${urbanist.className} text-[30px] xl:text-[40px] font-bold text-[#0A0A0A]`}>
-                      ${crewPatherMonthlyCost}/mo
-                    </span>
+                {/* DONUT + VALUES */}
+                <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-10">
+                  <div className="relative w-60 h-60 xl:w-80 xl:h-80">
+                    <div
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background: `conic-gradient(#EE7200 0deg 220deg, #305EFF 220deg 360deg)`
+                      }}
+                    />
+                    <div className="absolute inset-6 xl:inset-10 bg-white rounded-full flex flex-col items-center justify-center text-center">
+                      <span className={`${urbanist.className} text-[21.15px] font-medium text-[#737373]`}>
+                        CrewPather
+                      </span>
+                      <span className={`${urbanist.className} text-[30px] xl:text-[40px] font-bold text-[#0A0A0A]`}>
+                        ${crewPatherMonthlyCost}/mo
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="space-y-6">
-                  <ValueCard value={`$${crewPatherMonthlyCost}/mo`} label="CrewPather" />
-                  <div className="text-center text-blue-600 text-2xl">↓</div>
-                  <ValueCard
-                    value={`$${Math.round(totalMonthly - crewPatherMonthlyCost).toLocaleString()}/mo`}
-                    label="You Keep"
-                  />
+                  <div className="space-y-6">
+                    <ValueCard value={`$${crewPatherMonthlyCost}/mo`} label="CrewPather" />
+                    <div className="text-center text-blue-600 text-2xl">↓</div>
+                    <ValueCard
+                      value={`$${Math.round(
+                        totalMonthly - crewPatherMonthlyCost
+                      ).toLocaleString()}/mo`}
+                      label="You Keep"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* RIGHT */}
-            <div className="space-y-6">
-              <SavingsCard
-                value={Math.round(hoursSavedWeekly)}
-                suffix="Hours saved weekly"
-                label="TIME"
-              />
-              <SavingsCard
-                value={`$${Math.round(totalMonthly).toLocaleString()}`}
-                suffix="Saved per month"
-                label="MONEY"
-              />
-              <SavingsCard
-                value={`${roi}X`}
-                suffix="Annual ROI"
-                label="RETURN"
-              />
+            {/* ---------------- RIGHT COLUMN ---------------- */}
+            <div>
+              <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[22px] sm:text-[30px] mb-6`}>
+                Your Savings
+              </h3>
 
-              <button className={`${poppins.className} w-full bg-[#EE7200] hover:bg-orange-600 text-white rounded-full py-3 font-bold text-[18px]`}>
-                BOOK A DEMO
-              </button>
+              <div className="space-y-6">
+                <SavingsCard
+                  value={Math.round(hoursSavedWeekly)}
+                  suffix="Hours saved weekly"
+                  label="TIME"
+                />
 
-              <p className={`${poppins.className} text-center font-semibold text-[18px] text-[#909193]`}>
-                14-DAY FREE TRIAL UNLOCKS AFTER DEMO
-              </p>
-              <p className={`${manrope.className} text-center text-[18px] text-[#565656] font-medium mt-16`}>
-                No credit card required <span className="text-[#EE7200]">*</span>
-              </p>
+                <SavingsCard
+                  value={`$${Math.round(totalMonthly).toLocaleString()}`}
+                  suffix="Saved per month"
+                  label="MONEY"
+                />
+
+                <SavingsCard
+                  value={`${roi}X`}
+                  suffix="Annual ROI"
+                  label="RETURN"
+                />
+
+                <button className={`${poppins.className} w-full bg-[#EE7200] hover:bg-orange-600 text-white rounded-full py-3 font-bold text-[18px]`}>
+                  BOOK A DEMO
+                </button>
+
+                <p className={`${poppins.className} text-center font-semibold text-[18px] text-[#909193]`}>
+                  14-DAY FREE TRIAL UNLOCKS AFTER DEMO
+                </p>
+
+                <p className={`${manrope.className} text-center text-[18px] text-[#565656] font-medium mt-10`}>
+                  No credit card required <span className="text-[#EE7200]">*</span>
+                </p>
+              </div>
             </div>
 
           </div>
@@ -212,7 +219,7 @@ function Slider({
 function SavingsCard({ value, suffix, label }: any) {
   return (
     <div className="bg-[#0000A0] rounded-xl text-white text-center py-2 sm:py-10">
-      <div className={`${PlusJakartaSans.className} text-[40px] sm:text-[60px] lg:text-[50px] xl:text-[70px] font-bold`}>{value}</div>
+      <div className={`${PlusJakartaSans.className} text-[32px] sm:text-[60px] lg:text-[50px] xl:text-[70px] font-bold`}>{value}</div>
       <div className={`${PlusJakartaSans.className} text-[12px] sm:text-[18px] lg:text-[16px] xl:text-[23px] font-medium mt-2`}>{suffix}</div>
       <div className={`${PlusJakartaSans.className} text-[12px] sm:text-[18px] lg:text-[16px] xl:text-[23px] font-bold mt-4 tracking-widest`}>
         {label}
