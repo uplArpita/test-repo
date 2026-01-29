@@ -103,7 +103,7 @@ export const problemsData = [
 
 const DailyProblemsSection = () => {
     return (
-        <section className="bg-white py-20">
+        <section className="bg-white">
             <div className="container mx-auto px-4 max-w-[1400px]">
 
                 {/* Heading */}

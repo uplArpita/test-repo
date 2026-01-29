@@ -4,7 +4,7 @@ import { manrope, PlusJakartaSans } from "@/src/utils/fonts";
 
 const BusinessSection = () => {
     return (
-        <section className="w-full flex justify-center py-32 px-6 bg-white">
+        <section className="w-full flex justify-center py-16 px-6 bg-white">
             <div className="flex flex-col md:flex-row max-w-[1400px] w-full rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden">
 
                 {/* Left Image Section */}

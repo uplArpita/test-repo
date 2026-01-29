@@ -22,7 +22,7 @@ const CustomerPrice = () => {
   const [billing, setBilling] = useState<"monthly" | "annual">("annual");
 
   return (
-    <section className="w-full py-24 bg-white">
+    <section className="w-full py-16 bg-white">
       <div className="max-w-[1200px] mx-auto px-4">
         {/* Heading */}
         <div className="text-center max-w-5xl mx-auto">

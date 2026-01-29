@@ -27,7 +27,7 @@ const features = [
 export default function CrewUses() {
   return (
     // <section className="relative overflow-hidden bg-white crew-white-angle -mt-[250px] xl:-mt-[350px] z-20">
-    <section className="relative overflow-hidden bg-white">
+    <section className="relative overflow-hidden bg-white -mt-[10px]">
 
       <div className="relative max-w-[1400px] mx-auto px-6 pb-24">
         {/* HEADING */}
@@ -87,7 +87,7 @@ export default function CrewUses() {
           </div>
         </div>
         {/* BUTTONS */}
-        <div className="flex items-center gap-5 pt-4">
+        <div className="flex items-center gap-5">
           <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
             BOOK A DEMO
           </button>

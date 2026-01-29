@@ -47,7 +47,7 @@ export default function ROICalculator() {
   );
 
   return (
-    <section className="w-full py-20 bg-white">
+    <section className="w-full py- bg-white">
       <div className="max-w-[1400px] mx-auto px-6">
         {/* HEADER */}
         <div className="text-center mb-12">
@@ -62,10 +62,10 @@ export default function ROICalculator() {
 
         <div className="rounded-xl border border-gray-200 p-10">
           <div className="flex items-center justify-between">
-            <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[25px] mb-6`}>
+            <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[18px] sm:text-[25px] mb-6`}>
               Your Current Situation
             </h3>
-            <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[30px] mb-6`}>
+            <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[20px] sm:text-[30px] mb-6`}>
               Your Current Situation
             </h3>
           </div>
@@ -206,7 +206,7 @@ function Slider({
 
 function SavingsCard({ value, suffix, label }: any) {
   return (
-    <div className="bg-[#0000A0] rounded-xl text-white text-center py-10">
+    <div className="bg-[#0000A0] rounded-xl text-white text-center py-2 sm:py-10">
       <div className={`${PlusJakartaSans.className} text-[60px] xl:text-[70px] font-bold`}>{value}</div>
       <div className={`${PlusJakartaSans.className} text-[18px] xl:text-[23px] font-medium mt-2`}>{suffix}</div>
       <div className={`${PlusJakartaSans.className} text-[18px] xl:text-[23px] font-bold mt-4 tracking-widest`}>
