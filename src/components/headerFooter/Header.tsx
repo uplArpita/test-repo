@@ -26,13 +26,16 @@ const Header = () => {
           {/* Left */}
           <div className="flex items-center justify-between gap-6 lg:gap-12">
             <div className="flex items-center h-[100px] lg:h-[200px] w-[100px] lg:w-[200px]">
-              <Image
-                src={logo}
-                alt="CrewPather"
-                width={200}
-                height={200}
-                className="object-contain"
-              />
+              <Link href="/" aria-label="CrewPather Home">
+                <Image
+                  src={logo}
+                  alt="CrewPather"
+                  width={200}
+                  height={200}
+                  className="object-contain cursor-pointer"
+                  priority
+                />
+              </Link>
             </div>
 
             {/* Desktop Navigation */}
