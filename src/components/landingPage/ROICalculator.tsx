@@ -1,7 +1,9 @@
 "use client";
 
 import { manrope, PlusJakartaSans, poppins, urbanist } from "@/src/utils/fonts";
+import Image from "next/image";
 import { useState } from "react";
+import arrow from "../../../public/Image/arrow.png"
 
 export default function ROICalculator() {
   /* ---------------- INPUTS ---------------- */
@@ -120,7 +122,16 @@ export default function ROICalculator() {
 
                   <div className="space-y-6">
                     <ValueCard value={`$${crewPatherMonthlyCost}/mo`} label="CrewPather" />
-                    <div className="text-center text-blue-600 text-2xl">↓</div>
+                    {/* Arrow Image */}
+                    <div className="flex justify-center">
+                      <Image
+                        src={arrow}
+                        alt="Arrow"
+                        width={40}   // adjust size
+                        height={40}
+                        className="my-2"
+                      />
+                    </div>
                     <ValueCard
                       value={`$${Math.round(
                         totalMonthly - crewPatherMonthlyCost
