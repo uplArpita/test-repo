@@ -61,15 +61,20 @@ export default function ROICalculator() {
         </div>
 
         <div className="rounded-xl border border-gray-200 p-10">
-          <div className="flex items-center justify-between">
-            <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[18px] sm:text-[25px] mb-6`}>
-              Your Current Situation
-            </h3>
-            <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[20px] sm:text-[30px] mb-6`}>
-              Your Current Situation
-            </h3>
-          </div>
           <div className="grid lg:grid-cols-3 gap-10 items-start">
+            {/* LEFT HEADING */}
+            <div className="lg:col-span-2">
+              <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[18px] sm:text-[25px]`}>
+                Your Current Situation
+              </h3>
+            </div>
+
+            {/* RIGHT HEADING */}
+            <div>
+              <h3 className={`${PlusJakartaSans.className} text-[#1A1E46] font-extrabold text-[20px] sm:text-[30px]`}>
+                Your Savings
+              </h3>
+            </div>
 
             {/* LEFT */}
             <div className="lg:col-span-2 border border-gray-200 rounded-xl p-8">
@@ -207,9 +212,9 @@ function Slider({
 function SavingsCard({ value, suffix, label }: any) {
   return (
     <div className="bg-[#0000A0] rounded-xl text-white text-center py-2 sm:py-10">
-      <div className={`${PlusJakartaSans.className} text-[60px] xl:text-[70px] font-bold`}>{value}</div>
-      <div className={`${PlusJakartaSans.className} text-[18px] xl:text-[23px] font-medium mt-2`}>{suffix}</div>
-      <div className={`${PlusJakartaSans.className} text-[18px] xl:text-[23px] font-bold mt-4 tracking-widest`}>
+      <div className={`${PlusJakartaSans.className} text-[40px] sm:text-[60px] lg:text-[50px] xl:text-[70px] font-bold`}>{value}</div>
+      <div className={`${PlusJakartaSans.className} text-[12px] sm:text-[18px] lg:text-[16px] xl:text-[23px] font-medium mt-2`}>{suffix}</div>
+      <div className={`${PlusJakartaSans.className} text-[12px] sm:text-[18px] lg:text-[16px] xl:text-[23px] font-bold mt-4 tracking-widest`}>
         {label}
       </div>
     </div>

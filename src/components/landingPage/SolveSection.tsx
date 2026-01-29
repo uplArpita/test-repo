@@ -74,7 +74,7 @@ const SolveSection = () => {
                 <div className="max-w-[2000px] mx-auto px-6">
 
                     {/* Section Header */}
-                    <div className="mb-10 md:mb-20 md:pl-30 lg:pl-48">
+                    <div className="mb-10 xl:mb-0 md:pl-30 lg:pl-48">
                         <h2 className={`${PlusJakartaSans.className} text-white text-[35px] sm:text-[45px] font-extrabold`}>
                             How CrewPather Solves It
                         </h2>
@@ -85,7 +85,7 @@ const SolveSection = () => {
                     </div>
 
                     {/* Steps */}
-                    <div className="space-y-5">
+                    <div className="space-y-5 xl:space-y-0">
                         {stepsData?.map((step, index) => (
                             <div
                                 key={index}
