@@ -1,0 +1,160 @@
+import Image from "next/image";
+import { FiCheck } from "react-icons/fi";
+import solve1 from "../../../public/Image/solve1.png"
+import solve2 from "../../../public/Image/solve2.png"
+import solve3 from "../../../public/Image/solve3.png"
+import solve4 from "../../../public/Image/solve4.png"
+import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts";
+
+// data/steps.ts
+export const stepsData = [
+    {
+        step: "STEP 1",
+        title: "Crews Update Their Availability",
+        problem: "Problem solved: guesswork + calls",
+        points: [
+            "Flaggers quickly mark when they can work. Office gets a real-time view of who’s available – no more phone calls or confusion.",
+            "Outcome: Scheduling becomes 10x faster.",
+        ],
+        image: solve1,
+        layout: "right",
+    },
+    {
+        step: "STEP 2",
+        title: "Scheduler Assigns Shifts in Minutes",
+        problem: "Problem solved: chaos + double bookings",
+        description: "Drag-and-drop scheduling with automatic checks:",
+        points: [
+            "Availability",
+            "Conflicts",
+            "Crew compatibility",
+            "Zone/Project match",
+        ],
+        image: solve2,
+        layout: "left",
+    },
+    {
+        step: "STEP 3",
+        title: "Crew Leader Starts Job with GPS Proof",
+        problem: "Problem solved: no-shows + fake hours",
+        description: "Drag-and-drop scheduling with automatic checks:",
+        points: [
+            "Crew Leader clocks in the team on-site. Real GPS gets captured — even without network.",
+            "Every hour is verified, no time theft.",
+        ],
+        image: solve3,
+        layout: "right",
+    },
+    {
+        step: "STEP 4",
+        title: "Logs, Hours & Expenses Auto-Sync",
+        problem: "Problem solved: paper mess + payroll errors",
+        description: "Drag-and-drop scheduling with automatic checks:",
+        points: [
+            "Daily logs, hours, notes, and mileage sync automatically to the office dashboard.",
+            "Payroll becomes 100% accurate, no missing hours, no paperwork.",
+        ],
+        image: solve4,
+        layout: "left",
+    },
+];
+
+const SolveSection = () => {
+    return (
+        <section className="relative w-full overflow-hidden bg-white">
+            {/* Slanted Blue Background */}
+            <div
+                className="absolute inset-0 bg-[#0000A0]"
+                style={{
+                    // clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)",
+                    clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 100%)",
+                }}
+            />
+            <div className="relative z-10 pt-40 pb-96">
+                <div className="max-w-[2000px] mx-auto px-6">
+
+                    {/* Section Header */}
+                    <div className="mb-10 md:mb-20 md:pl-30 lg:pl-48">
+                        <h2 className={`${PlusJakartaSans.className} text-white text-[35px] sm:text-[45px] font-extrabold`}>
+                            How CrewPather Solves It
+                        </h2>
+                        <p className={`${manrope.className} text-[#F0F0F0] text-[15px] sm:text-[18px] font-medium mt-3 max-w-xl`}>
+                            From scheduling to timesheets — everything flows smoothly in one
+                            connected workflow.
+                        </p>
+                    </div>
+
+                    {/* Steps */}
+                    <div className="space-y-5">
+                        {stepsData?.map((step, index) => (
+                            <div
+                                key={index}
+                                className={`flex flex-col ${step.layout === "right"
+                                    ? "md:flex-row"
+                                    : "md:flex-row-reverse"
+                                    } md:items-center gap-5 md:gap-16`}
+                            >
+                                {/* Text Section */}
+                                <div
+                                    className={`flex-1 text-white ${step.layout === "right" ? "xl:pl-48" : "xl:pr-48"
+                                        }`}
+                                >
+                                    <span className={`${poppins.className} inline-block bg-[#6A5CFF] text-[11px] font-bold px-4 py-1 rounded-full mb-6`}>
+                                        {step.step}
+                                    </span>
+
+                                    <h3 className={`${PlusJakartaSans.className} text-[29px] lg:text-[39px] font-semibold mb-4`}>
+                                        {step.title}
+                                    </h3>
+
+                                    <p className={`${manrope.className} text-[15px] lg:text-[22px] font-medium text-white mb-6`}>
+                                        {step.problem}
+                                    </p>
+
+                                    {step.description && (
+                                        <p className={`${manrope.className} text-[15px] lg:text-[22px] text-white font-medium mb-6`}>
+                                            {step.description}
+                                        </p>
+                                    )}
+
+                                    <ul className="space-y-4">
+                                        {step?.points?.map((point, i) => (
+                                            <li
+                                                key={i}
+                                                className={`${manrope.className} flex items-start gap-3 font-medium text-[15px] lg:text-[22px] text-white`}
+                                            >
+                                                <span className="mt-1 text-[#30CD73]">
+                                                    <FiCheck size={18} />
+                                                </span>
+                                                <span>{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {/* Image Section */}
+                                <div
+                                    className={`flex-1 relative px-4 sm:px-8 ${step.layout === "left" ? "xl:pl-40" : ""
+                                        }`}
+                                >
+                                    <div className="relative w-full h-[450px] xl:h-[700px]">
+                                        <Image
+                                            src={step.image}
+                                            alt={step.title}
+                                            fill
+                                            className="object-contain"
+                                            priority
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default SolveSection;

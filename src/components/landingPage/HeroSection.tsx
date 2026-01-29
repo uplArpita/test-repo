@@ -2,80 +2,65 @@ import Image from "next/image"
 import { FaMapMarkerAlt, FaUserAlt } from "react-icons/fa"
 import { HiArrowRight } from "react-icons/hi"
 import heroImage from "../../../public/Image/heroimage.png"
+import { manrope, PlusJakartaSans, poppins, urbanist } from "@/src/utils/fonts"
+import { RiPriceTag3Fill } from "react-icons/ri";
+import { FaDiamond } from "react-icons/fa6";
 
 export default function HeroSection() {
   return (
-    <section className="relative bg-[#0A0FC7] overflow-hidden">
-      {/* Bottom curve */}
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-white rounded-t-[120%]" />
+    <section className="relative bg-[#0000A0] overflow-hidden px-6">
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-36 grid grid-cols-1 lg:grid-cols-2 gap-10">
-        
+      <div className="relative max-w-[1400px] mx-auto pt-16 md:pt-28 pb-18 grid grid-cols-1 lg:grid-cols-2">
+
         {/* ================= LEFT CONTENT ================= */}
-        <div className="text-white max-w-xl">
-          <span className="inline-block bg-white/10 text-sm px-4 py-1.5 rounded-full mb-6">
-            Built Exclusively For Traffic Flagging Companies
-          </span>
+        <div className="text-white max-w-5xl">
+          <div className={`${urbanist.className} max-w-md bg-[#D2EDFF] text-[12px] md:text-[16px] font-semibold text-[#0000A0] px-4 py-1.5 rounded-full mb-6`}>
+            <div className="flex items-center gap-2"><FaDiamond />Built Exclusively For Traffic Flagging Companies</div>
+          </div>
 
-          <h1 className="text-[44px] md:text-[56px] font-extrabold leading-[1.15]">
-            Stop Chasing
-            <br />
-            Flaggers.
-            <br />
-            <span className="text-orange-400">
-              Start Running Your
-              <br />
-              Business.
-            </span>
+          <h1 className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] whitespace-nowrap`}>
+            Stop Chasing Flaggers.
+          </h1>
+          <h1 className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] text-[#FA7B1E] xl:mt-2`}>
+            Start Running Your Business.
           </h1>
 
-          <p className="mt-6 text-base text-white/80">
+          <p className={`${manrope.className} xl:mt-6 text-[12px] sm:text-[14px] md:text-[16px] xl:text-[18px] font-medium text-white`}>
             Drag-and-drop scheduling, GPS tracking, and digital
             timesheets—built for traffic control companies.
             Works offline on remote job sites.
           </p>
 
           {/* CTA */}
-          <div className="mt-8 flex items-center gap-6">
-            <button className="bg-orange-500 hover:bg-orange-600 transition text-white font-semibold px-7 py-3 rounded-full">
+          <div className="mt-8 md:mt-2 xl:mt-8 flex items-center gap-6">
+            <button className={`${poppins.className} bg-[#EE7200] text-[14px] md:text-[18px] hover:bg-orange-600 transition text-white font-semibold px-7 py-3 rounded-full`}>
               BOOK A DEMO
             </button>
 
-            <button className="flex items-center gap-2 text-sm font-medium hover:underline">
+            <button className={`${poppins.className} flex items-center gap-2 text-[18px] font-bold hover:underline`}>
               SEE IT IN ACTION <HiArrowRight size={18} />
             </button>
           </div>
 
           {/* checklist */}
           <ul className="mt-8 space-y-2 text-sm text-white/80">
-            <li>✔ 14-day free trial</li>
-            <li>✔ No credit card</li>
-            <li>✔ Works offline</li>
+            <li className={`${manrope.className} flex items-center gap-2 text-[22px] font-medium`}><RiPriceTag3Fill /> 14-day free trial</li>
+            <li className={`${manrope.className} flex items-center gap-2 text-[22px] font-medium`}><RiPriceTag3Fill /> No credit card</li>
+            <li className={`${manrope.className} flex items-center gap-2 text-[22px] font-medium`}><RiPriceTag3Fill /> Works offline</li>
           </ul>
         </div>
 
         {/* ================= RIGHT IMAGE ================= */}
-        <div className="relative flex justify-center items-start">
-          {/* Circle */}
-          <div className="absolute top-16 w-[480px] h-[480px] rounded-full border border-white/30" />
-
-          {/* Floating icons */}
-          <div className="absolute top-10 right-48 bg-white p-2.5 rounded-full shadow">
-            <FaMapMarkerAlt className="text-[#0A0FC7]" />
-          </div>
-
-          <div className="absolute left-24 bottom-48 bg-white p-2.5 rounded-full shadow">
-            <FaUserAlt className="text-[#0A0FC7]" />
-          </div>
+        <div className="relative">
 
           {/* Image */}
           <Image
             src={heroImage}
             alt="Hero"
-            width={360}
-            height={360}
+            width={800}
+            height={800}
             priority
-            className="relative z-10 mt-12"
+            className="relative"
           />
         </div>
       </div>

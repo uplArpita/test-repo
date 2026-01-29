@@ -43,29 +43,60 @@ export const problemsData = [
         title: "PROBLEM 2: NO-SHOW & TIMESHEET LOSSES",
         subtitle: "Flaggers don’t show up. Hours are missing. Payroll is wrong.",
         problemPoints: [
-            "No-show employees",
-            "Incorrect logged hours",
-            "Manual follow-ups",
-            "Payroll delays",
+            "No-shows cost $150–300",
+            "Missing hours",
+            "Payroll disputes",
+            "No accountability",
         ],
         before: {
             image: blue, // 435x350
             points: [
-                "Paper timesheets",
-                "Manual hour tracking",
-                "Payroll disputes",
+                "No-shows cost $150–300",
+                "Paper timesheets lost",
+                "Hours guessed",
             ],
         },
         after: {
             image: green, // 435x350
             points: [
-                "Digital check-ins",
-                "Accurate time tracking",
-                "Payroll-ready reports",
+                "GPS-verified check-ins",
+                "Automatic timesheets",
+                "No missing hours ever",
             ],
         },
         footerNote:
-            "Verified check-ins ensure accurate hours and stress-free payroll.",
+            "GPS-verified clock-ins + auto timesheets = no more missing hours.",
+    },
+
+    {
+        id: 3,
+        title: "PROBLEM 3: ZERO VISIBILITY",
+        subtitle: "You don't know who started the job, who reached, or who is late.",
+        problemPoints: [
+            "No real-time crew location",
+            "No real-time crew location",
+            "Job progress unknown",
+            "Late arrivals uncovered",
+            "No emergency visibility",
+        ],
+        before: {
+            image: blue, // 435x350
+            points: [
+                "No real-time crew data",
+                "Late arrivals unnoticed",
+                "No idea who started",
+            ],
+        },
+        after: {
+            image: green, // 435x350
+            points: [
+                "Live map visibility",
+                "Remote crew tracking",
+                "Full control",
+            ],
+        },
+        footerNote:
+            "Live map + remote crew tracking = full control.",
     },
 ]
 
