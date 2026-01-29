@@ -3,6 +3,7 @@ import BusinessSection from '@/src/components/landingPage/BusinessSection'
 import ContactSection from '@/src/components/landingPage/ContactSection'
 import CustomerPrice from '@/src/components/landingPage/CustomerPrice'
 import RunTrafficControle from '@/src/components/landingPage/RunTrafficControle'
+import FoundCustomerPrice from '@/src/components/pricing/FoundCustomerPrice'
 import React from 'react'
 
 const page = () => {
@@ -24,6 +25,7 @@ const page = () => {
           </div>
         </div>
         <WhatIncluded />
+        <FoundCustomerPrice />
 
 
         <BusinessSection />
