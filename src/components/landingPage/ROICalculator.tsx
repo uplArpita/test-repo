@@ -127,7 +127,7 @@ export default function ROICalculator() {
                       <Image
                         src={arrow}
                         alt="Arrow"
-                        width={40}   // adjust size
+                        width={40}  
                         height={40}
                         className="my-2"
                       />
