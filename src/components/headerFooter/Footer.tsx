@@ -8,7 +8,7 @@ import { FaTwitter } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="w-full px-6 pt-16 pb-8">
+    <footer className="w-full px-6 pt-20 lg:pt-10 pb-8">
       <div className="mx-auto max-w-[1400px]">
         {/* Top Section */}
         <div className="

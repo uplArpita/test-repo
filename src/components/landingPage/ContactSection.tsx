@@ -6,7 +6,7 @@ import { manrope, PlusJakartaSans } from "@/src/utils/fonts";
 const ContactSection = () => {
   return (
     <section className="w-full py-6 lg:py-24 px-6">
-      <div className="mx-auto max-w-[1400px] flex flex-col lg:flex-row border border-gray-200 rounded-2xl shadow-xl px-5 lg:px-10 xl:px-14 py-8 lg:py-16 xl:py-20">
+      <div className="mx-auto max-w-[1400px] flex flex-col lg:flex-row border border-gray-200 bg-white rounded-2xl shadow-xl px-5 lg:px-10 xl:px-14 py-8 lg:py-16 xl:py-20">
 
         {/* LEFT */}
         <div className="w-full lg:w-[80%] xl:w-[60%]">
@@ -52,7 +52,7 @@ const ContactSection = () => {
           />
 
           {/* FORM OVERLAY */}
-          <div className="absolute right-4 lg:right-28 top-1/2 -translate-y-1/2 
+          <div className="hidden absolute right-4 lg:right-28 top-1/2 -translate-y-1/2 
                   w-[90%] sm:w-[400px] h-[400px] bg-white rounded-2xl shadow-2xl 
                   p-6 lg:p-8">
 

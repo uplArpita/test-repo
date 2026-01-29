@@ -13,7 +13,7 @@ export default function RunTrafficControle() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1500px] mx-auto px-6 py-64">
+      <div className="relative z-10 max-w-[1500px] mx-auto px-6 pt-64 pb-[700px]">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
 
           {/* LEFT CONTENT */}

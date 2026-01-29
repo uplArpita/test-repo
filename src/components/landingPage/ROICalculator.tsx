@@ -4,20 +4,52 @@ import { manrope, PlusJakartaSans, poppins, urbanist } from "@/src/utils/fonts";
 import { useState } from "react";
 
 export default function ROICalculator() {
-  const [loggers, setLoggers] = useState(25);
-  const [hours, setHours] = useState(15);
-  const [rate, setRate] = useState(5);
+  /* ---------------- INPUTS ---------------- */
+  const [flaggers, setFlaggers] = useState(25);
+  const [hoursPerWeek, setHoursPerWeek] = useState(15);
+  const [hourlyRate, setHourlyRate] = useState(25);
 
-  // ---- calculations (sample logic)
-  const hoursSaved = loggers * (hours / 25);
-  const moneySaved = Math.round(hoursSaved * rate * 52 * 4);
-  const crewPatherCost = 249;
-  const roi = Math.round(moneySaved / crewPatherCost);
+  /* ---------------- CONSTANTS ---------------- */
+  const crewPatherAnnualCost = 2988;
+  const crewPatherMonthlyCost = 249;
+
+  /* ---------------- CALCULATIONS ---------------- */
+
+  // Step 1
+  const schedulingSaved =
+    hoursPerWeek * 0.8 * 4.33 * hourlyRate;
+
+  const noShowsSaved =
+    flaggers * 0.32 * 150;
+
+  const billingSaved =
+    flaggers * 160 * hourlyRate * 0.08;
+
+  // Step 2
+  const totalMonthly =
+    schedulingSaved + noShowsSaved + billingSaved;
+
+  // Step 3
+  const annualSavings = totalMonthly * 12;
+
+  // Step 4
+  const hoursSavedWeekly =
+    hoursPerWeek * 0.8;
+
+  // Step 5
+  const roi = Math.round(
+    annualSavings / crewPatherAnnualCost
+  );
+
+  // Step 6
+  const paybackWeeks = Math.ceil(
+    crewPatherAnnualCost / (totalMonthly / 4.33)
+  );
 
   return (
     <section className="w-full py-20 bg-white">
       <div className="max-w-[1400px] mx-auto px-6">
-        {/* Header */}
+        {/* HEADER */}
         <div className="text-center mb-12">
           <h2 className={`${PlusJakartaSans.className} text-[45px] font-extrabold text-[#2F1C6A]`}>
             ROI calculator
@@ -37,61 +69,60 @@ export default function ROICalculator() {
               Your Current Situation
             </h3>
           </div>
-          <div className="grid lg:grid-cols-3 gap-10">
+          <div className="grid lg:grid-cols-3 gap-10 items-start">
 
             {/* LEFT */}
-            <div className="lg:col-span-2 border border-gray-200 rounded-xl h-full p-8">
+            <div className="lg:col-span-2 border border-gray-200 rounded-xl p-8">
 
-              {/* Slider */}
               <Slider
-                label="Number of floggers"
-                value={loggers}
-                max={100}
-                onChange={setLoggers}
+                label="Number of Flaggers"
+                value={flaggers}
+                min={10}
+                max={120}
+                onChange={setFlaggers}
               />
 
               <Slider
-                label="Hours scheduling/week"
-                value={hours}
+                label="Hours Scheduling / Week"
+                value={hoursPerWeek}
+                min={5}
                 max={40}
-                onChange={setHours}
+                onChange={setHoursPerWeek}
               />
 
               <Slider
-                label="Avg hourly rate"
-                value={rate}
-                max={50}
-                prefix=""
-                onChange={setRate}
+                label="Average Hourly Rate"
+                value={hourlyRate}
+                min={15}
+                max={75}
+                prefix="$"
+                onChange={setHourlyRate}
               />
 
-              {/* Bottom */}
+              {/* DONUT + VALUES */}
               <div className="mt-10 flex flex-col md:flex-row items-center justify-between gap-10">
-                {/* Donut */}
                 <div className="relative w-60 h-60 xl:w-80 xl:h-80">
                   <div
                     className="absolute inset-0 rounded-full"
                     style={{
-                      background: `conic-gradient(#EE7200 0deg 220deg, #305EFF 220deg 360deg)`,
+                      background: `conic-gradient(#EE7200 0deg 220deg, #305EFF 220deg 360deg)`
                     }}
                   />
                   <div className="absolute inset-6 xl:inset-10 bg-white rounded-full flex flex-col items-center justify-center text-center">
-                    <span className={`${urbanist.className} text-[21.15px] font-medium text-[#737373]`}>CrewPather</span>
+                    <span className={`${urbanist.className} text-[21.15px] font-medium text-[#737373]`}>
+                      CrewPather
+                    </span>
                     <span className={`${urbanist.className} text-[30px] xl:text-[40px] font-bold text-[#0A0A0A]`}>
-                      ${crewPatherCost}/mo
+                      ${crewPatherMonthlyCost}/mo
                     </span>
                   </div>
                 </div>
 
-                {/* Values */}
                 <div className="space-y-6">
-                  <ValueCard
-                    value={`$${crewPatherCost}/mo`}
-                    label="Crew Pather"
-                  />
+                  <ValueCard value={`$${crewPatherMonthlyCost}/mo`} label="CrewPather" />
                   <div className="text-center text-blue-600 text-2xl">↓</div>
                   <ValueCard
-                    value={`$${moneySaved - crewPatherCost}/mo`}
+                    value={`$${Math.round(totalMonthly - crewPatherMonthlyCost).toLocaleString()}/mo`}
                     label="You Keep"
                   />
                 </div>
@@ -101,18 +132,18 @@ export default function ROICalculator() {
             {/* RIGHT */}
             <div className="space-y-6">
               <SavingsCard
-                value={Math.round(hoursSaved)}
-                suffix="Hours per week"
+                value={Math.round(hoursSavedWeekly)}
+                suffix="Hours saved weekly"
                 label="TIME"
               />
               <SavingsCard
-                value={`$${moneySaved.toLocaleString()}`}
+                value={`$${Math.round(totalMonthly).toLocaleString()}`}
                 suffix="Saved per month"
                 label="MONEY"
               />
               <SavingsCard
                 value={`${roi}X`}
-                suffix="ROI from investment"
+                suffix="Annual ROI"
                 label="RETURN"
               />
 
@@ -123,10 +154,11 @@ export default function ROICalculator() {
               <p className={`${poppins.className} text-center font-semibold text-[18px] text-[#909193]`}>
                 14-DAY FREE TRIAL UNLOCKS AFTER DEMO
               </p>
-              <p className={`${manrope.className} text-center text-[18px] text-[#909193] font-medium`}>
-                No credit card required *
+              <p className={`${manrope.className} text-center text-[18px] text-[#565656] font-medium mt-16`}>
+                No credit card required <span className="text-[#EE7200]">*</span>
               </p>
             </div>
+
           </div>
         </div>
       </div>
@@ -139,6 +171,7 @@ export default function ROICalculator() {
 function Slider({
   label,
   value,
+  min = 0,
   max,
   prefix = "",
   onChange,
@@ -148,25 +181,25 @@ function Slider({
       <div className={`${urbanist.className} flex justify-between mb-2 text-[20px] font-semibold text-[#44475B]`}>
         <span>{label}</span>
         <span className="bg-orange-50 text-[#EE7200] px-2 py-0.5 rounded">
-          {prefix}
-          {value}
+          {prefix}{value}
         </span>
       </div>
       <input
-  type="range"
-  min={0}
-  max={max}
-  value={value}
-  onChange={(e) => onChange(Number(e.target.value))}
-  className="roi-slider w-full"
-  style={{
-    background: `linear-gradient(
-      to right,
-      #EE7200 ${(value / max) * 100}%,
-      #EDEDED ${(value / max) * 100}%
-    )`,
-  }}
-/>
+        type="range"
+        min={min}
+        max={max}
+        step={1}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="roi-slider w-full"
+        style={{
+          background: `linear-gradient(
+            to right,
+            #EE7200 ${((value - min) / (max - min)) * 100}%,
+            #EDEDED ${((value - min) / (max - min)) * 100}%
+          )`,
+        }}
+      />
     </div>
   );
 }

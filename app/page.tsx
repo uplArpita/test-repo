@@ -41,7 +41,24 @@ export default function Home() {
         <CustomerPrice />
         <BusinessSection />
         <RunTrafficControle />
-        <ContactSection />
+        <div className="-mt-[350px]">
+          <div
+            className="bg-white min-h-[500px] "
+            style={{
+              clipPath:
+                "polygon(29% 0, 65% 41%, 100% 6%, 100% 100%, 0 100%, 0 69%)",
+            }}
+          />
+        </div>
+        <div className="relative">
+          {/* This empty spacer keeps layout flow */}
+          <div className="h-[100px] md:h-[150px] xl:h-[200px]"></div>
+
+          {/* Contact floats into RunTrafficControle */}
+          <div className="absolute left-0 right-0 -top-[750px] z-20">
+            <ContactSection />
+          </div>
+        </div>
 
       </div>
     </>
