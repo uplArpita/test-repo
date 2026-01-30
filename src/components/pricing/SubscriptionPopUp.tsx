@@ -7,7 +7,7 @@ import profile from "../../../public/Image/profile.png"
 
 export default function SubscriptionPopUp() {
     return (
-        <div className="relative z-50 w-full max-w-[760px] bg-white rounded-2xl shadow-xl px-6 lg:px-12 py-8 my-20 text-center">
+        <div className="relative z-50 w-full max-w-[760px] bg-white rounded-2xl shadow-xl px-6 lg:px-12 py-8 mb-60 text-center">
 
             {/* Confetti icon */}
             <div className="flex justify-center mb-4 text-9xlxl">
