@@ -65,9 +65,16 @@ const Header = () => {
               Log in
             </span>
 
-            <button className={`${poppins.className} hidden sm:flex items-center gap-2 bg-[#EE7200] text-white text-[10px] sm:text-[14px] lg:text-[18px] font-bold px-2 py-1 sm:px-5 sm:py-2 rounded-full`}>
-              BOOK A DEMO
-            </button>
+            <Link href="/subscription">
+              <button
+                className={`${poppins.className} hidden sm:flex items-center gap-2 cursor-pointer
+                bg-[#EE7200] text-white 
+                text-[10px] sm:text-[14px] lg:text-[18px] 
+                font-bold px-2 py-1 sm:px-5 sm:py-2 rounded-full`}
+              >
+                BOOK A DEMO
+              </button>
+            </Link>
 
             {/* Mobile Menu Button */}
             <button
