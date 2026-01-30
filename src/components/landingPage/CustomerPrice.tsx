@@ -1,6 +1,7 @@
 "use client";
 
 import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const PRICING = {
@@ -20,20 +21,28 @@ const PRICING = {
 
 const CustomerPrice = () => {
   const [billing, setBilling] = useState<"monthly" | "annual">("annual");
+  const pathname = usePathname();
+
+  const isPricingPage = pathname === "/pricing";
+  const textColor = isPricingPage ? "text-white" : "text-[#909193]";
 
   return (
-    <section className="w-full py-16 bg-white">
+    <section className="w-full py-16">
       <div className="max-w-[1200px] mx-auto px-4">
         {/* Heading */}
         <div className="text-center max-w-5xl mx-auto">
-          <h2 className={`${PlusJakartaSans.className} text-[35px] md:text-[45px] font-extrabold text-[#1A1E46]`}>
+          <h2 className={`
+        ${PlusJakartaSans.className}
+        text-[35px] md:text-[45px] font-extrabold
+        ${isPricingPage ? "text-white" : "text-[#1A1E46]"}
+      `}>
             Founding Customer Pricing <span>(50% Off)</span>
           </h2>
 
-          <p className={`${manrope.className} mt-4 text-[#909193] text-[18px] font-medium`}>
+          <p className={`${manrope.className} mt-4 text-[18px] font-medium ${textColor}`}>
             Be one of the first 20 companies to shape CrewPartner — and lock in lifetime savings.
           </p>
-          <p className={`${manrope.className} mt-2 text-[#909193] text-[18px] font-medium`}>
+          <p className={`${manrope.className} mt-2 text-[18px] font-medium ${textColor}`}>
             Simple flat pricing. No per-user fees. No hidden charges.
           </p>
 
@@ -42,8 +51,8 @@ const CustomerPrice = () => {
             <button
               onClick={() => setBilling("monthly")}
               className={`${poppins.className} px-5 py-2 text-[16px] font-semibold rounded-full transition ${billing === "monthly"
-                  ? "bg-[#0000A0] text-white"
-                  : "text-gray-500"
+                ? "bg-[#0000A0] text-white"
+                : "text-gray-500"
                 }`}
             >
               Monthly
@@ -51,8 +60,8 @@ const CustomerPrice = () => {
             <button
               onClick={() => setBilling("annual")}
               className={`px-5 py-2 text-sm rounded-full transition ${billing === "annual"
-                  ? "bg-[#0000A0] text-white"
-                  : "text-gray-500"
+                ? "bg-[#0000A0] text-white"
+                : "text-gray-500"
                 }`}
             >
               Annual

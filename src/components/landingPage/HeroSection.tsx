@@ -60,7 +60,7 @@ export default function HeroSection() {
             width={800}
             height={800}
             priority
-            className="relative"
+            className=""
           />
         </div>
       </div>
