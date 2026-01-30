@@ -66,7 +66,6 @@ const SolveSection = () => {
             <div
                 className="absolute inset-0 bg-[#0000A0]"
                 style={{
-                    // clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)",
                     clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 100%)",
                 }}
             />

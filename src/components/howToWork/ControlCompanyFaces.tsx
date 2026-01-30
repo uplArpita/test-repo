@@ -2,10 +2,10 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { FaCheckCircle } from "react-icons/fa"
+import { TiTick } from "react-icons/ti";
+import ceo from "../../../public/Image/ceo.png"
+import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts"
 
-
-// components/problemsData.ts
 export const problemsTabs = [
     {
         id: "ceo",
@@ -18,7 +18,7 @@ export const problemsTabs = [
             "Job performance & cost overview",
             "Instant clarity across all job sites",
         ],
-        image: "/Image/ceo-dashboard.png",
+        image: ceo,
     },
     {
         id: "ops",
@@ -30,7 +30,7 @@ export const problemsTabs = [
             "Real-time job status",
             "Instant issue resolution",
         ],
-        image: "/Image/ops-dashboard.png",
+        image: ceo,
     },
     {
         id: "admin",
@@ -42,7 +42,7 @@ export const problemsTabs = [
             "Compliance tracking",
             "Employee records",
         ],
-        image: "/Image/admin-dashboard.png",
+        image: ceo,
     },
     {
         id: "field",
@@ -54,37 +54,37 @@ export const problemsTabs = [
             "Check-in / check-out",
             "Instant updates",
         ],
-        image: "/Image/field-dashboard.png",
+        image: ceo,
     },
 ]
-
-
 
 export default function ControlCompanyFaces() {
     const [active, setActive] = useState(0)
 
     return (
-        <section className="py-24 px-4">
-            <div className="max-w-7xl mx-auto">
+        <section className="py-14 lg:py-24 px-4 bg-slate-100">
+            <div className="max-w-[1400px] mx-auto">
 
                 {/* Heading */}
-                <h2 className="text-center text-4xl font-semibold text-slate-900">
+                <div className="flex flex-col items-center justify-center">
+                    <h2 className={`${PlusJakartaSans.className} text-center text-[25px] sm:text-[35px] md:text-[45px] font-extrabold text-[#1A1E46] w-full lg:w-[700px]`}>
                     The Daily Problems Every Traffic Control Company Faces
                 </h2>
-                <p className="text-center text-slate-500 mt-3">
+                <p className={`${manrope.className} text-center text-[12px] sm:text-[16px] md:text-[18px] font-medium text-[#909193] mt-3 w-full lg:w-[500px]`}>
                     And how CrewPather removes them — without extra work, calls, or paperwork.
                 </p>
+                </div>
 
                 {/* Tabs */}
-                <div className="flex justify-center gap-8 mt-12 border-b">
-                    {problemsTabs.map((tab, i) => (
+                <div className="flex justify-center gap-8 mt-12 border-b border-slate-300">
+                    {problemsTabs?.map((tab, i) => (
                         <button
                             key={tab.id}
                             onClick={() => setActive(i)}
-                            className={`pb-3 text-sm font-medium transition
+                            className={`${PlusJakartaSans.className} pb-3 md:pb-6 text-[10px] sm:text-[14px] md:text-[16px] md:text-[20px] font-semibold transition
                 ${active === i
-                                    ? "text-orange-500 border-b-2 border-orange-500"
-                                    : "text-slate-500 hover:text-slate-800"
+                                    ? "text-orange-600 border-b-2 border-orange-500"
+                                    : "text-black border-b-2 border-transparent hover:text-slate-800"
                                 }`}
                         >
                             {tab.label}
@@ -92,56 +92,76 @@ export default function ControlCompanyFaces() {
                     ))}
                 </div>
 
-                {/* Book Stack */}
-                <div className="relative mt-16">
+                {/* PAGE STACK */}
+                <div className="relative mt-24">
 
-                    {/* Background pages */}
-                    <div className="absolute inset-0 flex justify-center">
-                        <div className="w-[94%] h-full bg-white rounded-2xl shadow-sm translate-y-6" />
-                        <div className="w-[96%] h-full bg-white rounded-2xl shadow-sm translate-y-3 absolute" />
+                    {/* BACK PAGES (paper edges) */}
+                    <div className="absolute inset-0 flex justify-center pointer-events-none">
+                        <div className="w-[90%] h-full bg-[#fafafa] rounded-sm -translate-y-16 shadow-xl" 
+                        style={{
+                            boxShadow: "0 -12px 24px -12px rgba(0,0,0,0.15)",
+                        }}
+                        />
+                        <div className="w-[95%] h-full bg-[#fdfdfd] rounded-sm -translate-y-8 absolute" 
+                        style={{
+                            boxShadow: "0 -12px 24px -12px rgba(0,0,0,0.15)",
+                        }}
+                        />
                     </div>
 
-                    {/* Active Page */}
-                    <div className="relative bg-white rounded-2xl shadow-xl p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 transition-all duration-500">
+                    {/* ACTIVE PAGE */}
+                    <div
+                        key={active}
+                        className="relative z-10 bg-white rounded-sm p-4 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-12
+                       transition-all duration-300"
 
-                        {/* Left */}
+                        style={{
+                            boxShadow: "0 -12px 24px -12px rgba(0,0,0,0.15)",
+                        }}
+                    >
+
+                        {/* LEFT PAGE CONTENT */}
                         <div>
-                            <span className="inline-block bg-orange-100 text-orange-500 text-xs font-semibold px-3 py-1 rounded-full">
+                            <span className={`${poppins.className} inline-block font-bold px-3 py-1 border border-orange-300 text-white bg-[#EE7200] text-[11px] rounded-full`}>
                                 PARTNER PROGRAMS
                             </span>
 
-                            <h3 className="text-2xl font-semibold mt-4">
+                            <h3 className={`${PlusJakartaSans.className} text-[18px] sm:text-[29px] md:text-[39px] font-extrabold mt-4 text-[#23282B]`}>
                                 {problemsTabs[active].title}
                             </h3>
-                            <p className="text-slate-500 mt-2">
+
+                            <p className={`${manrope.className} text-[#52476E] text-[13px] sm:text-[18px] md:text-[22px] font-medium mt-2`}>
                                 {problemsTabs[active].subtitle}
                             </p>
 
-                            <p className="mt-6 font-medium text-slate-800">What you get:</p>
+                            <p className="mt-6 font-extrabold text-[#52476E] text-[14px] sm:text-[18px] md:text-[22px]">
+                                What you get:
+                            </p>
 
                             <ul className="mt-4 space-y-3">
                                 {problemsTabs[active].points.map((point) => (
-                                    <li key={point} className="flex gap-3 text-slate-600">
-                                        <FaCheckCircle className="text-green-500 w-5 h-5 mt-1" />
+                                    <li key={point} className={`${manrope.className} flex items-center gap-3 text-[#23282B] text-[14px] sm:text-[18px] md:text-[22px] font-medium`}>
+                                        <TiTick className="text-green-500 w-5 h-5 mt-1" />
                                         {point}
                                     </li>
                                 ))}
                             </ul>
                         </div>
 
-                        {/* Right */}
-                        <div className="bg-[#E9F5F5] rounded-xl p-6 flex items-center justify-center">
+                        {/* RIGHT PAGE IMAGE */}
+                        <div className="rounded-md p-6 flex items-center justify-center">
                             <Image
                                 src={problemsTabs[active].image}
                                 alt="Dashboard"
                                 width={600}
                                 height={400}
-                                className="rounded-lg shadow-md"
+                                className="rounded-sm"
                             />
                         </div>
 
                     </div>
                 </div>
+
             </div>
         </section>
     )

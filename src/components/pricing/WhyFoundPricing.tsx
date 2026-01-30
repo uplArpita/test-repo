@@ -48,7 +48,7 @@ export default function WhyFoundPricing() {
                 </p>
 
                 {/* Steps */}
-                <div className="mt-14 flex flex-wrap items-center justify-center md:justify-start gap-5 sm:gap-20 md:flex-nowrap">
+                <div className="mt-14 flex flex-wrap items-center justify-center md:justify-start gap-5 sm:gap-20 xl:flex-nowrap">
                     {items.map((item, idx) => (
                         <div key={idx} className="flex items-center">
                             {/* Card */}

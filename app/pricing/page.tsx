@@ -18,7 +18,6 @@ const page = () => {
           <div
             className="relative w-full bg-white xl:min-h-[595px] min-h-[510px]"
             style={{
-              // clipPath: "polygon(89% 90%, 100% 67%, 100% 100%, 0 100%, 0 59%)",
               clipPath: "polygon(87% 85%, 100% 67%, 100% 100%, 0 100%, 0 73%)"
 
             }}
@@ -30,6 +29,7 @@ const page = () => {
 
 
         <BusinessSection />
+        
         <FAQSection/>
         <RunTrafficControle />
         <div className="-mt-[350px]">

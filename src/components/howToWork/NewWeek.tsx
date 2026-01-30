@@ -90,7 +90,7 @@ receipts. Payroll delayed. Friday night ruined.`,
 
 export default function NewWeek() {
     return (
-        <section className="w-full bg-white py-20 px-4">
+        <section className="w-full bg-white pb-20 px-4">
             <div className="max-w-[1400px] mx-auto">
                 {/* Heading */}
                 <div className="text-center mb-16">

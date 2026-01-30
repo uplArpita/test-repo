@@ -16,7 +16,24 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Crew-Pather",
-  description: "",
+  description: "CrewPather is a workforce management platform built specifically for traffic control and flagging companies in the United States.",
+
+  openGraph: {
+    title: "CrewPather",
+    description:
+      "CrewPather is a workforce management platform built specifically for traffic control and flagging companies in the United States.",
+    url: "https://dev.crewpather.sudors.in/",
+    siteName: "CrewPather",
+    images: [
+      {
+        url: "https://dev.crewpather.sudors.in/OGP_.png",
+        width: 1200,
+        height: 630,
+        alt: "CrewPather – Workforce Management Platform",
+      },
+    ],
+    type: "website",
+  },
 };
 
 export default function RootLayout({

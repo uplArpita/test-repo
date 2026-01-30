@@ -67,21 +67,20 @@ export default function FieldApp() {
   const [active, setActive] = useState(features[0]);
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden bg-slate-100">
       {/* Slanted Blue Background */}
             <div
                 className="absolute inset-0 bg-[#0000A0]"
                 style={{
-                    // clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)",
                     clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)"
 
                 }}
             />
 
-      <div className="relative max-w-[1400px] mx-auto px-6 pt-52">
+      <div className="relative max-w-[1400px] mx-auto px-6 pt-60 lg:pt-52">
         {/* heading */}
         <div className="text-center text-white max-w-2xl mx-auto mb-20">
-          <h2 className={`${PlusJakartaSans.className} text-[45px] font-extrabold`}>
+          <h2 className={`${PlusJakartaSans.className} text-[25px] md:text-[35px] lg:text-[45px] font-extrabold`}>
             Field App for Crew Leaders & Flaggers
           </h2>
           <p className={`${PlusJakartaSans.className} mt-4 text-white text-[20px] font-medium`}>

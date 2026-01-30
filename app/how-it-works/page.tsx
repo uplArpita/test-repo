@@ -11,9 +11,9 @@ const page = () => {
     <>
       <div>
         <BannerSection />
-        <div className="-mt-[500px]">
+        <div className="md:-mt-[500px] -mt-[435px]">
           <div
-            className="bg-white min-h-[520px] "
+            className="bg-white min-h-[440px] md:min-h-[520px] "
             style={{
               clipPath:
                 "polygon(100% 89%, 100% 100%, 0 100%, 0 48%)",

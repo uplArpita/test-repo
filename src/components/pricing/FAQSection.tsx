@@ -4,7 +4,6 @@ import { manrope, PlusJakartaSans } from "@/src/utils/fonts";
 import { useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 
-
 export const faqs = [
     {
         question: "How does the 14-day trial work?",
@@ -17,13 +16,32 @@ export const faqs = [
     { question: "Is annual billing available?", answer: "Yes, we offer discounted annual billing plans." },
 ];
 
-
 export default function FAQSection() {
     const [openIndex, setOpenIndex] = useState(0);
 
     return (
-        <section className="w-full bg-[#0000A0] pt-24 px-6">
-            <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <section className="relative w-full overflow-hidden pt-52">
+            <div className="-mt-[505px] xl:-mt-[666px]">
+                <div
+                    className="relative w-full bg-[#F4F9FF] xl:min-h-[595px] min-h-[510px]"
+                    style={{
+                        clipPath: "polygon(20% 62%, 95% 78%, 100% 77%, 0 100%, 0 93%)"
+
+                    }}
+                >
+                </div>
+            </div>
+
+            {/* Slant */}
+            <div
+                className="absolute -bottom-1 left-0 right-0 top-0 bg-[#0000A0]"
+                style={{
+                    clipPath: "polygon(0 18%, 100% 0, 100% 100%, 0 100%)",
+                }}
+            />
+
+            {/* CONTENT */}
+            <div className="relative z-10 mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-2 gap-16 px-6 items-start">
 
                 {/* LEFT */}
                 <div className="w-[500px]">
@@ -41,10 +59,7 @@ export default function FAQSection() {
                         const isOpen = index === openIndex;
 
                         return (
-                            <div
-                                key={index}
-                                className="overflow-hidden bg-[#00008A] backdrop-blur"
-                            >
+                            <div key={index} className="overflow-hidden bg-[#00008A]">
                                 <button
                                     onClick={() => setOpenIndex(isOpen ? -1 : index)}
                                     className="w-full flex items-center justify-between px-6 py-5 text-left"
@@ -59,9 +74,7 @@ export default function FAQSection() {
                                 </button>
 
                                 <div
-                                    className={`px-6 transition-all duration-300 ease-in-out bg-[#0000A0] ${isOpen
-                                            ? "max-h-[300px] pb-6 opacity-100"
-                                            : "max-h-0 overflow-hidden opacity-0"
+                                    className={`px-6 transition-all duration-300 ease-in-out bg-[#0000A0] ${isOpen ? "max-h-[300px] pb-6 opacity-100" : "max-h-0 overflow-hidden opacity-0"
                                         }`}
                                 >
                                     <p className={`${PlusJakartaSans.className} text-[#E2ECFF] font-medium text-[18px] leading-relaxed`}>
