@@ -68,9 +68,17 @@ export default function FieldApp() {
 
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-[#0000A0]" />
+      {/* Slanted Blue Background */}
+            <div
+                className="absolute inset-0 bg-[#0000A0]"
+                style={{
+                    // clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)",
+                    clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)"
 
-      <div className="relative max-w-[1400px] mx-auto px-6 py-28">
+                }}
+            />
+
+      <div className="relative max-w-[1400px] mx-auto px-6 pt-52">
         {/* heading */}
         <div className="text-center text-white max-w-2xl mx-auto mb-20">
           <h2 className={`${PlusJakartaSans.className} text-[45px] font-extrabold`}>

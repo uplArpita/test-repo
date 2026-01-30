@@ -1,10 +1,11 @@
-import WhatIncluded from '@/src/components/howToWork/WhatIncluded'
+import WhatIncluded from '@/src/components/pricing/WhatIncluded'
 import BusinessSection from '@/src/components/landingPage/BusinessSection'
 import ContactSection from '@/src/components/landingPage/ContactSection'
 import CustomerPrice from '@/src/components/landingPage/CustomerPrice'
 import RunTrafficControle from '@/src/components/landingPage/RunTrafficControle'
-import FoundCustomerPrice from '@/src/components/pricing/FoundCustomerPrice'
+import WhyFoundPricing from '@/src/components/pricing/WhyFoundPricing'
 import React from 'react'
+import FAQSection from '@/src/components/pricing/FAQSection'
 
 const page = () => {
   return (
@@ -25,10 +26,11 @@ const page = () => {
           </div>
         </div>
         <WhatIncluded />
-        <FoundCustomerPrice />
+        <WhyFoundPricing />
 
 
         <BusinessSection />
+        <FAQSection/>
         <RunTrafficControle />
         <div className="-mt-[350px]">
           <div

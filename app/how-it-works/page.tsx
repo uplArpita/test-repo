@@ -1,4 +1,5 @@
 import BannerSection from '@/src/components/howToWork/BannerSection'
+import ControlCompanyFaces from '@/src/components/howToWork/ControlCompanyFaces'
 import FieldApp from '@/src/components/howToWork/FieldApp'
 import NewWeek from '@/src/components/howToWork/NewWeek'
 import ContactSection from '@/src/components/landingPage/ContactSection'
@@ -21,6 +22,7 @@ const page = () => {
         </div>
         <NewWeek />
 
+        <ControlCompanyFaces />
         <FieldApp />
 
         <RunTrafficControle />
