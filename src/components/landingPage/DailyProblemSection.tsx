@@ -213,24 +213,32 @@ const DailyProblemsSection = () => {
                                 </div>
                             </motion.div>
 
-                            {/* Problem */}
-                            <motion.div
-                                variants={fadeUp}
-                                className="border border-gray-100 rounded-xl p-6 w-full bg-white shadow-sm flex items-center"
-                            >
-                                <div>
+                            {/* Problem Box */}
+                            <div className="lg:flex items-center">
+                                <motion.div
+                                    variants={fadeUp}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true }}
+                                    className="border border-gray-100 rounded-xl p-6 w-full bg-white shadow-sm"
+                                >
                                     <h4 className={`${PlusJakartaSans.className} font-semibold text-[#FF6F00] mb-4 text-[18px] lg:text-[25px]`}>
                                         Problem
                                     </h4>
-                                    <ul className="space-y-3">
-                                        {problem.problemPoints.map((item, i) => (
-                                            <li key={i} className={`${manrope.className} flex gap-2 items-center text-[#23282B] text-[14px] lg:text-[18px] font-medium`}>
-                                                <FiAlertTriangle className="text-[#FF6F00]" /> {item}
+
+                                    <ul className="space-y-3 text-sm text-slate-700">
+                                        {problem.problemPoints.map((item, index) => (
+                                            <li
+                                                key={index}
+                                                className={`${manrope.className} flex gap-2 items-center text-[#23282B] text-[14px] lg:text-[18px] font-medium`}
+                                            >
+                                                <FiAlertTriangle className="text-[#FF6F00] mt-0.5 shrink-0" />
+                                                {item}
                                             </li>
                                         ))}
                                     </ul>
-                                </div>
-                            </motion.div>
+                                </motion.div>
+                            </div>
 
                             {/* After */}
                             <motion.div

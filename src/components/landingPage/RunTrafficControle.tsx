@@ -1,26 +1,28 @@
-"use client"
+"use client";
 
 import Image from "next/image";
-import runtraffic from "../../../public/Image/runtraffic.png"
+import runtraffic from "../../../public/Image/runtraffic.png";
 import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 
 export default function RunTrafficControle() {
   const pathname = usePathname();
-
   const showSlantedBg = pathname === "/";
 
   return (
-    <section className={`relative w-full overflow-hidden ${
+    <section
+      className={`relative w-full overflow-hidden ${
         showSlantedBg ? "bg-[#ffffff]" : "bg-[#0000A0]"
-      }`}>
+      }`}
+    >
       {/* Slanted Blue Background */}
       {showSlantedBg && (
-        <div
+        <motion.div
           className="absolute inset-0 bg-[#0000A0]"
-          style={{
-            clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)",
-          }}
+          initial={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
+          animate={{ clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)" }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
         />
       )}
 
@@ -28,32 +30,53 @@ export default function RunTrafficControle() {
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
 
           {/* LEFT CONTENT */}
-          <div className="text-white max-w-3xl">
-            <h1 className={`${PlusJakartaSans.className} text-[42px] sm:text-[52px] md:text-[62px] leading-[55px] md:leading-[66px] font-extrabold mb-6`}>
+          <motion.div
+            className="text-white max-w-3xl"
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <h1
+              className={`${PlusJakartaSans.className} text-[42px] sm:text-[52px] md:text-[62px] leading-[55px] md:leading-[66px] font-extrabold mb-6`}
+            >
               Ready to Run Your Traffic Control Operations Smoothly?
             </h1>
 
-            <p className={`${manrope.className} text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-6`}>
+            <p
+              className={`${manrope.className} text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-6`}
+            >
               If you're tired of chasing flaggers, fixing timesheets,
               and managing chaos every morning, CrewPath is built
               for you. A simple tool that works even where the signal
               doesn’t.
             </p>
 
-            <p className={`${manrope.className} text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-10`}>
+            <p
+              className={`${manrope.className} text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-10`}
+            >
               Your 14-day free trial unlocks after demo — no credit
               card needed. Built for the people who stand in the
               heat, dust, and traffic every day.
             </p>
 
-            <button className={`${poppins.className} bg-[#EE7200] hover:bg-orange-600 transition text-white px-8 py-3 rounded-full text-[18px] font-bold`}>
+            <motion.button
+              className={`${poppins.className} bg-[#EE7200] hover:bg-orange-600 transition text-white px-8 py-3 rounded-full text-[18px] font-bold`}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
               BOOK A DEMO
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
 
           {/* RIGHT IMAGE */}
-          <div className="relative flex justify-center lg:justify-end">
-            {/* Phone */}
+          <motion.div
+            className="relative flex justify-center lg:justify-end"
+            initial={{ opacity: 0, x: 80 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+          >
             <Image
               src={runtraffic}
               alt="App preview"
@@ -62,7 +85,7 @@ export default function RunTrafficControle() {
               className="relative z-10"
               priority
             />
-          </div>
+          </motion.div>
 
         </div>
       </div>

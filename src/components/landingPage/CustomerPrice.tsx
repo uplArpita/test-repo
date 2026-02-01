@@ -3,6 +3,7 @@
 import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 const PRICING = {
   monthly: {
@@ -19,6 +20,11 @@ const PRICING = {
   },
 };
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0 },
+};
+
 const CustomerPrice = () => {
   const [billing, setBilling] = useState<"monthly" | "annual">("annual");
   const pathname = usePathname();
@@ -27,15 +33,29 @@ const CustomerPrice = () => {
   const textColor = isPricingPage ? "text-white" : "text-[#909193]";
 
   return (
-    <section className="w-full py-16">
+    <motion.section
+      className="w-full py-16"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="max-w-[1200px] mx-auto px-4">
+
         {/* Heading */}
-        <div className="text-center max-w-5xl mx-auto">
-          <h2 className={`
-        ${PlusJakartaSans.className}
-        text-[35px] md:text-[45px] font-extrabold
-        ${isPricingPage ? "text-white" : "text-[#1A1E46]"}
-      `}>
+        <motion.div
+          className="text-center max-w-5xl mx-auto"
+          variants={fadeUp}
+          transition={{ duration: 0.6 }}
+        >
+          <h2
+            className={`
+              ${PlusJakartaSans.className}
+              text-[35px] md:text-[45px] font-extrabold
+              ${isPricingPage ? "text-white" : "text-[#1A1E46]"}
+            `}
+          >
             Founding Customer Pricing <span>(50% Off)</span>
           </h2>
 
@@ -48,30 +68,41 @@ const CustomerPrice = () => {
 
           {/* Toggle */}
           <div className="mt-6 inline-flex bg-gray-100 rounded-full p-1">
-            <button
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               onClick={() => setBilling("monthly")}
-              className={`${poppins.className} px-5 py-2 text-[16px] font-semibold rounded-full transition ${billing === "monthly"
-                ? "bg-[#0000A0] text-white"
-                : "text-gray-500"
-                }`}
+              className={`${poppins.className} px-5 py-2 text-[16px] font-semibold rounded-full transition ${
+                billing === "monthly"
+                  ? "bg-[#0000A0] text-white"
+                  : "text-gray-500"
+              }`}
             >
               Monthly
-            </button>
-            <button
+            </motion.button>
+
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               onClick={() => setBilling("annual")}
-              className={`px-5 py-2 text-sm rounded-full transition ${billing === "annual"
-                ? "bg-[#0000A0] text-white"
-                : "text-gray-500"
-                }`}
+              className={`px-5 py-2 text-sm rounded-full transition ${
+                billing === "annual"
+                  ? "bg-[#0000A0] text-white"
+                  : "text-gray-500"
+              }`}
             >
               Annual
-            </button>
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Card */}
         <div className="mt-12 flex justify-center">
-          <div className="relative w-full max-w-[900px] bg-white rounded-2xl shadow-lg border border-gray-200 grid md:grid-cols-2 overflow-hidden">
+          <motion.div
+            className="relative w-full max-w-[900px] bg-white rounded-2xl shadow-lg border border-gray-200 grid md:grid-cols-2 overflow-hidden"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          >
 
             {/* Ribbon */}
             <div className="absolute top-0 right-0">
@@ -83,49 +114,65 @@ const CustomerPrice = () => {
             </div>
 
             {/* Left */}
-            <div className="p-8 md:p-10">
+            <motion.div
+              className="p-8 md:p-10"
+              initial={{ x: -40, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
               <h3 className={`${PlusJakartaSans.className} text-[20px] lg:text-[26px] font-semibold text-[#0C0435] flex items-center justify-center`}>
                 Founding Customer Rate
               </h3>
 
               <div className="mt-4 flex items-center justify-center gap-2">
                 <span className={`${PlusJakartaSans.className} relative inline-flex text-[#0C0435]`}>
-                  <span className="absolute -top-2 left-0 text-[24px] font-extrabold">
-                    $
-                  </span>
-
-                  <span className="pl-4 text-[55px] lg:text-[65px] font-extrabold leading-none">
+                  <span className="absolute -top-2 left-0 text-[24px] font-extrabold">$</span>
+                  <motion.span
+                    key={billing}
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.3 }}
+                    className="pl-4 text-[55px] lg:text-[65px] font-extrabold leading-none"
+                  >
                     {PRICING[billing].price}
-                  </span>
+                  </motion.span>
                 </span>
                 <span className={`${PlusJakartaSans.className} text-[20px] font-bold text-[#2F1C6A] mb-1`}>
                   {PRICING[billing].period}
                 </span>
               </div>
 
-              <p className={`${PlusJakartaSans.className} mt-2 text-[20px] font-bold text-[#0C0435] flex flex-col items-center justify-center`}>
-                Regular price{" "} <br />
-                <span className="line-through">
-                  {PRICING[billing].regular}
-                </span>
+              <p className={`${PlusJakartaSans.className} mt-2 text-[20px] font-bold text-[#0C0435] text-center`}>
+                Regular price <br />
+                <span className="line-through">{PRICING[billing].regular}</span>
               </p>
 
-              <div className={`${PlusJakartaSans.className} mt-3 px-4 py-1 text-[18px] lg:text-[20px] font-semibold bg-green-100 text-[#00C871] rounded-full flex items-center justify-center`}>
+              <div className={`${PlusJakartaSans.className} mt-3 px-4 py-1 text-[18px] lg:text-[20px] font-semibold bg-green-100 text-[#00C871] rounded-full text-center`}>
                 {PRICING[billing].badge}
               </div>
 
-              <button className={`${poppins.className} mt-6 w-full bg-[#EE7200] text-white text-[18px] font-bold py-3 rounded-full`}>
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className={`${poppins.className} mt-6 w-full bg-[#EE7200] text-white text-[18px] font-bold py-3 rounded-full`}
+              >
                 BOOK A DEMO
-              </button>
+              </motion.button>
 
               <p className="mt-3 text-[18px] text-[#565656] text-center">
-                14-day free trial unlocks after demo <br />
-                no credit card.
+                14-day free trial unlocks after demo <br /> no credit card.
               </p>
-            </div>
+            </motion.div>
 
             {/* Right */}
-            <div className="p-8 md:p-10 border-gray-200 border-t md:border-t-0 md:border-l">
+            <motion.div
+              className="p-8 md:p-10 border-gray-200 border-t md:border-t-0 md:border-l"
+              initial={{ x: 40, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
               <h4 className={`${PlusJakartaSans.className} font-bold text-[20px] text-[#0C0435]`}>
                 What’s Included:
               </h4>
@@ -138,7 +185,7 @@ const CustomerPrice = () => {
                   "Offline mode (works anywhere)",
                   "Timesheets, logs, expenses",
                   "Price locked for 12 months",
-                ]?.map((item, i) => (
+                ].map((item, i) => (
                   <li key={i} className="flex gap-3">
                     <span className="text-black">✓</span>
                     {item}
@@ -152,20 +199,25 @@ const CustomerPrice = () => {
 
               {/* Progress */}
               <div className="mt-6">
-                <div className="w-full h-2 bg-gray-200 rounded-full">
-                  <div className="w-[40%] h-full bg-[#EE7200] rounded-full"></div>
+                <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: "40%" }}
+                    transition={{ duration: 0.8 }}
+                    className="h-full bg-[#EE7200] rounded-full"
+                  />
                 </div>
                 <p className={`${manrope.className} mt-2 text-[18px] text-[#565656] font-medium`}>
                   <span className="text-[#EE7200] font-bold">8 of 20</span>{" "}
                   founding customer spots filled
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-          </div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
