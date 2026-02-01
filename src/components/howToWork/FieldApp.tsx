@@ -1,6 +1,8 @@
 "use client";
+
 import { useState } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   FiCalendar,
   FiDollarSign,
@@ -9,8 +11,10 @@ import {
   FiBriefcase,
   FiBell,
 } from "react-icons/fi";
-import phone from "../../../public/Image/phone.png"
+import phone from "../../../public/Image/phone.png";
 import { PlusJakartaSans } from "@/src/utils/fonts";
+
+/* ------------------ DATA ------------------ */
 
 const features = [
   {
@@ -63,81 +67,145 @@ const features = [
   },
 ];
 
+/* ------------------ ANIMATIONS ------------------ */
+
+const container: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const itemFade: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.16, 1, 0.3, 1], // ✅ TS-safe easeOut
+    },
+  },
+};
+
+/* ------------------ MAIN COMPONENT ------------------ */
+
 export default function FieldApp() {
   const [active, setActive] = useState(features[0]);
 
   return (
     <section className="relative overflow-hidden bg-slate-100">
       {/* Slanted Blue Background */}
-            <div
-                className="absolute inset-0 bg-[#0000A0]"
-                style={{
-                    clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)"
+      <div
+        className="absolute inset-0 bg-[#0000A0]"
+        style={{
+          clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)",
+        }}
+      />
 
-                }}
-            />
-
-      <div className="relative max-w-[1400px] mx-auto px-6 pt-60 lg:pt-52">
-        {/* heading */}
-        <div className="text-center text-white max-w-2xl mx-auto mb-20">
-          <h2 className={`${PlusJakartaSans.className} text-[25px] md:text-[35px] lg:text-[45px] font-extrabold`}>
+      <motion.div
+        className="relative max-w-[1400px] mx-auto px-6 pt-60 lg:pt-52"
+        variants={container}
+        initial="hidden"
+        animate="visible"
+      >
+        {/* Heading */}
+        <motion.div
+          variants={itemFade}
+          className="text-center text-white max-w-2xl mx-auto mb-20"
+        >
+          <h2
+            className={`${PlusJakartaSans.className} text-[25px] md:text-[35px] lg:text-[45px] font-extrabold`}
+          >
             Field App for Crew Leaders & Flaggers
           </h2>
-          <p className={`${PlusJakartaSans.className} mt-4 text-white text-[20px] font-medium`}>
+          <p
+            className={`${PlusJakartaSans.className} mt-4 text-white text-[20px] font-medium`}
+          >
             Your crews work in tough conditions. CrewPather gives them a
             reliable app that works anywhere—even with zero signal.
           </p>
-        </div>
+        </motion.div>
 
-        {/* grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap- items-center">
+        {/* Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 items-center">
           {/* LEFT */}
-          <div className="space-y-12">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="visible"
+            className="space-y-12"
+          >
             {features
               .filter((f) => f.side === "left")
               .map((item) => (
-                <Feature
-                  key={item.id}
-                  item={item}
-                  active={active.id === item.id}
-                  onClick={() => setActive(item)}
-                />
+                <motion.div key={item.id} variants={itemFade}>
+                  <Feature
+                    item={item}
+                    active={active.id === item.id}
+                    onClick={() => setActive(item)}
+                  />
+                </motion.div>
               ))}
-          </div>
+          </motion.div>
 
           {/* PHONE */}
           <div className="flex justify-center">
-            <Image
-              src={active.image}
-              alt={active.title}
-              width={320}
-              height={640}
-              className="rounded-3xl shadow-2xl transition-all duration-300"
-            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{
+                  duration: 0.4,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
+                <Image
+                  src={active.image}
+                  alt={active.title}
+                  width={320}
+                  height={640}
+                  className="rounded-3xl shadow-2xl"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* RIGHT */}
-          <div className="space-y-12">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="visible"
+            className="space-y-12"
+          >
             {features
               .filter((f) => f.side === "right")
               .map((item) => (
-                <Feature
-                  key={item.id}
-                  item={item}
-                  active={active.id === item.id}
-                  onClick={() => setActive(item)}
-                  right
-                />
+                <motion.div key={item.id} variants={itemFade}>
+                  <Feature
+                    item={item}
+                    active={active.id === item.id}
+                    onClick={() => setActive(item)}
+                    right
+                  />
+                </motion.div>
               ))}
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
 
-// -------------------------component-------------------------
-
+/* ------------------ FEATURE ------------------ */
 
 function Feature({
   item,
@@ -153,37 +221,39 @@ function Feature({
   const Icon = item.icon;
 
   return (
-    <button
+    <motion.button
       onClick={onClick}
-      className={`flex gap-4 w-full text-end items-start transition ${
-        right ? "flex-row-reverse text-start" : ""
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.97 }}
+      className={`flex gap-4 w-full items-start transition ${
+        right ? "flex-row-reverse text-start" : "text-end"
       }`}
     >
-
       {/* TEXT */}
       <div>
-        <h4 className={`${PlusJakartaSans.className} font-extrabold text-[24px] text-white`}>
+        <h4
+          className={`${PlusJakartaSans.className} font-extrabold text-[24px] text-white`}
+        >
           {item.title}
         </h4>
-        <p className={`${PlusJakartaSans.className} text-[18px] font-medium text-white mt-1 max-w-xs`}>
+        <p
+          className={`${PlusJakartaSans.className} text-[18px] font-medium text-white mt-1 max-w-xs`}
+        >
           {item.desc}
         </p>
       </div>
 
       {/* ICON */}
       <div
-        className={`w-16 h-16 rounded-lg flex items-center justify-center
-        ${
-          active
-            ? "bg-[#1F66DC]"
-            : "bg-white"
+        className={`w-16 h-16 rounded-lg flex items-center justify-center ${
+          active ? "bg-[#1F66DC]" : "bg-white"
         }`}
       >
         <Icon
           size={30}
-          className={active ? "text-[#ffffff]" : "text-[#1F66DC]"}
+          className={active ? "text-white" : "text-[#1F66DC]"}
         />
       </div>
-    </button>
+    </motion.button>
   );
 }
