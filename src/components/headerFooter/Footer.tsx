@@ -93,7 +93,7 @@ export default function Footer() {
               Company
             </h4>
             <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="#">ROI calculator</Link></li>
+              <li><Link href="/#roi-calculator">ROI calculator</Link></li>
               <li><Link href="#">Book a Demo</Link></li>
             </ul>
           </motion.div>
