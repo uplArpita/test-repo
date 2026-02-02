@@ -79,9 +79,9 @@ export default function Footer() {
               Company
             </h4>
             <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="#">Home</Link></li>
-              <li><Link href="#">How it works</Link></li>
-              <li><Link href="#">Pricing</Link></li>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/how-it-works">How it works</Link></li>
+              <li><Link href="/pricing">Pricing</Link></li>
             </ul>
           </motion.div>
 

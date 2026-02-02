@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi";
 import logo from "../../../public/Image/logo.png";
@@ -61,16 +61,29 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
+  /* 🔥 CLOSE DRAWER ON ROUTE CHANGE */
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
     <>
-      {/* BLUE BACKGROUND – NO ANIMATION */}
+      {/* BLUE BACKGROUND */}
       <header className="w-full bg-[#0000A0] py-8 px-6">
-        {/* WHITE HEADER BAR – ANIMATION STARTS HERE */}
+        {/* WHITE HEADER BAR */}
         <motion.div
           variants={headerBarVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-[1400px] mx-auto bg-white rounded-full h-[50px] md:h-[64px] flex items-center justify-between px-6 shadow-sm"
+          className="
+            fixed top-8 left-6 right-6
+            max-w-[1400px] mx-auto
+            bg-white rounded-full
+            h-[50px] md:h-[64px]
+            flex items-center justify-between
+            px-6 shadow-sm
+            z-[100]
+          "
         >
           {/* LEFT */}
           <div className="flex items-center justify-between gap-6 lg:gap-12">
@@ -103,10 +116,9 @@ const Header = () => {
                       href={item.href}
                       className={`${poppins.className}
                         text-[12px] lg:text-[16px] font-medium cursor-pointer
-                        ${
-                          isActive
-                            ? "text-[#EE7200]"
-                            : "text-[#6C6A72] hover:text-orange-500"
+                        ${isActive
+                          ? "text-[#EE7200]"
+                          : "text-[#6C6A72] hover:text-orange-500"
                         }
                       `}
                     >
@@ -168,12 +180,12 @@ const Header = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed top-0 right-0 h-full w-[280px] bg-white z-50"
+            className="fixed top-0 right-0 h-full w-[280px] bg-white z-[100]"
           >
             <div className="flex items-center justify-end p-5 border-b">
               <button
                 onClick={() => setOpen(false)}
-                className="text-2xl text-gray-600"
+                className="text-2xl text-gray-600 px-4"
               >
                 <FiX />
               </button>
@@ -192,13 +204,11 @@ const Header = () => {
                   <motion.div key={item.href} variants={navItem}>
                     <Link
                       href={item.href}
-                      onClick={() => setOpen(false)}
                       className={`${poppins.className}
                         text-[16px] font-medium cursor-pointer
-                        ${
-                          isActive
-                            ? "text-[#EE7200]"
-                            : "text-[#02005A]"
+                        ${isActive
+                          ? "text-[#EE7200]"
+                          : "text-[#02005A]"
                         }
                       `}
                     >
@@ -208,19 +218,16 @@ const Header = () => {
                 );
               })}
 
-              <motion.span
-                variants={navItem}
-                className="text-[#02005A] font-medium"
-              >
-                Log in
-              </motion.span>
-
-              <motion.button
-                variants={navItem}
-                className="mt-4 bg-[#EE7200] text-white font-bold py-3 rounded-full"
-              >
-                BOOK A DEMO
-              </motion.button>
+              <div className="flex items-center justify-center">
+                <Link href="/subscription">
+                  <motion.button
+                    variants={navItem}
+                    className="mt-4 bg-[#EE7200] text-white font-bold px-3 py-3 rounded-full"
+                  >
+                    BOOK A DEMO
+                  </motion.button>
+                </Link>
+              </div>
             </motion.nav>
           </motion.div>
         )}
