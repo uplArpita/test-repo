@@ -71,7 +71,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <button className={`${poppins.className} bg-[#EE7200] whitespace-nowrap text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] hover:bg-orange-600 transition text-white font-semibold px-5 py-2 md:px-7 md:py-3 rounded-full`}>
+            <button className={`${poppins.className} bg-[#EE7200] cursor-pointer whitespace-nowrap text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] hover:bg-orange-600 transition text-white font-semibold px-5 py-2 md:px-7 md:py-3 rounded-full`}>
               BOOK A DEMO
             </button>
 

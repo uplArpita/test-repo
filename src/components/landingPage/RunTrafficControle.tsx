@@ -79,7 +79,7 @@ export default function RunTrafficControle() {
             </p>
 
             <motion.button
-              className={`${poppins.className} bg-[#EE7200] hover:bg-orange-600 whitespace-nowrap transition text-white px-8 py-3 rounded-full text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] font-bold`}
+              className={`${poppins.className} bg-[#EE7200] hover:bg-orange-600 cursor-pointer whitespace-nowrap transition text-white px-8 py-3 rounded-full text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] font-bold`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

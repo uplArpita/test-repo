@@ -126,7 +126,7 @@ export default function ROICalculator() {
               <SavingsCard value={`$${Math.round(totalMonthly).toLocaleString()}`} suffix="Saved per month" label="MONEY" />
               <SavingsCard value={`${roi}X`} suffix="Annual ROI" label="RETURN" />
 
-              <button className={`${poppins.className} w-full bg-[#EE7200] hover:bg-orange-600 text-white rounded-full py-3 font-bold text-[18px]`}>
+              <button className={`${poppins.className} w-full bg-[#EE7200] hover:bg-orange-600 cursor-pointer text-white rounded-full py-3 font-bold text-[18px]`}>
                 BOOK A DEMO
               </button>
 

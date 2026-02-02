@@ -156,7 +156,7 @@ const CustomerPrice = () => {
                 <motion.button
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className={`${poppins.className} mt-6 w-[50%] md:w-full bg-[#EE7200] whitespace-nowrap text-white text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px]  font-bold py-3 rounded-full`}
+                  className={`${poppins.className} mt-6 w-[50%] md:w-full bg-[#EE7200] hover:bg-orange-600 cursor-pointer transition whitespace-nowrap text-white text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px]  font-bold py-3 rounded-full`}
                 >
                   BOOK A DEMO
                 </motion.button>

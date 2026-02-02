@@ -139,7 +139,7 @@ const Header = () => {
             <Link href="/subscription">
               <button
                 className={`${poppins.className} hidden sm:flex items-center gap-2 cursor-pointer
-                  bg-[#EE7200] text-white 
+                  bg-[#EE7200] text-white hover:bg-orange-600 transition
                   text-[10px] sm:text-[14px] lg:text-[18px] 
                   font-bold px-2 py-1 sm:px-5 sm:py-2 rounded-full`}
               >
@@ -222,7 +222,7 @@ const Header = () => {
                 <Link href="/subscription">
                   <motion.button
                     variants={navItem}
-                    className="mt-4 bg-[#EE7200] text-white text-[10px] sm:text-[14px] lg:text-[18px] font-bold px-5 py-3 rounded-full"
+                    className="mt-4 bg-[#EE7200] hover:bg-orange-600 transition cursor-pointer text-white text-[10px] sm:text-[14px] lg:text-[18px] font-bold px-5 py-3 rounded-full"
                   >
                     BOOK A DEMO
                   </motion.button>

@@ -130,7 +130,7 @@ export default function CrewUses() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] whitespace-nowrap text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
+          <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] cursor-pointer whitespace-nowrap text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
             BOOK A DEMO
           </button>
 
