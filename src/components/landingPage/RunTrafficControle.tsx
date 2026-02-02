@@ -5,28 +5,46 @@ import runtraffic from "../../../public/Image/runtraffic.png";
 import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export default function RunTrafficControle() {
   const pathname = usePathname();
   const showSlantedBg = pathname === "/";
 
+  function useIsLgDown() {
+    const [isLgDown, setIsLgDown] = useState(false);
+
+    useEffect(() => {
+      const check = () => setIsLgDown(window.innerWidth < 1024); // lg = 1024px
+      check();
+      window.addEventListener("resize", check);
+      return () => window.removeEventListener("resize", check);
+    }, []);
+
+    return isLgDown;
+  }
+
+  const isLgDown = useIsLgDown();
+
   return (
     <section
-      className={`relative w-full overflow-hidden ${
-        showSlantedBg ? "bg-[#ffffff]" : "bg-[#0000A0]"
-      }`}
+      className={`relative w-full overflow-hidden ${showSlantedBg ? "bg-[#ffffff]" : "bg-[#0000A0]"
+        }`}
     >
       {/* Slanted Blue Background */}
       {showSlantedBg && (
-        <motion.div
+        <div
           className="absolute inset-0 bg-[#0000A0]"
-          initial={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
-          animate={{ clipPath: "polygon(0 0, 100% 15%, 100% 100%, 0 100%)" }}
-          transition={{ duration: 1.2, ease: "easeInOut" }}
+          style={{
+            clipPath: isLgDown
+              ? "polygon(0 0, 100% 3%, 100% 100%, 0 100%)"   // 📱 mobile / tablet
+              : "polygon(0 0, 100% 15%, 100% 100%, 0 100%)", // 💻 desktop
+          }}
         />
+
       )}
 
-      <div className="relative z-10 max-w-[1500px] mx-auto px-6 pt-64 pb-[700px]">
+      <div className="relative z-10 max-w-[1500px] mx-auto px-6 pt-16 sm:pt-20 lg:pt-64 pb-[700px]">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
 
           {/* LEFT CONTENT */}
@@ -38,13 +56,13 @@ export default function RunTrafficControle() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <h1
-              className={`${PlusJakartaSans.className} text-[42px] sm:text-[52px] md:text-[62px] leading-[55px] md:leading-[66px] font-extrabold mb-6`}
+              className={`${PlusJakartaSans.className} text-[22px] sm:text-[32px] md:text-[42px] lg:text-[52px] xl:text-[62px] sm:leading-[55px] md:leading-[66px] font-extrabold mb-6`}
             >
               Ready to Run Your Traffic Control Operations Smoothly?
             </h1>
 
             <p
-              className={`${manrope.className} text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-6`}
+              className={`${manrope.className} text-[14px] sm:text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-6`}
             >
               If you're tired of chasing flaggers, fixing timesheets,
               and managing chaos every morning, CrewPath is built
@@ -53,7 +71,7 @@ export default function RunTrafficControle() {
             </p>
 
             <p
-              className={`${manrope.className} text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-10`}
+              className={`${manrope.className} text-[14px] sm:text-[16px] md:text-[18px] leading-[20px] md:leading-[28px] text-white mb-10`}
             >
               Your 14-day free trial unlocks after demo — no credit
               card needed. Built for the people who stand in the
@@ -61,7 +79,7 @@ export default function RunTrafficControle() {
             </p>
 
             <motion.button
-              className={`${poppins.className} bg-[#EE7200] hover:bg-orange-600 transition text-white px-8 py-3 rounded-full text-[18px] font-bold`}
+              className={`${poppins.className} bg-[#EE7200] hover:bg-orange-600 whitespace-nowrap transition text-white px-8 py-3 rounded-full text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] font-bold`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

@@ -35,7 +35,7 @@ export default function HeroSection() {
 
           {/* Headings */}
           <motion.h1
-            className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] whitespace-nowrap`}
+            className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] lg:text-[40px] xl:text-[62px] font-extrabold leading-[30px] sm:leading-[40px] md:leading-[55px] xl:leading-[66px] whitespace-nowrap`}
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
@@ -44,7 +44,7 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.h1
-            className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] xl:text-[62px] font-extrabold sm:leading-[40px] md:leading-[55px] xl:leading-[66px] text-[#FA7B1E] xl:mt-2`}
+            className={`${PlusJakartaSans.className} text-[25px] sm:text-[44px] md:text-[50px] lg:text-[40px] xl:text-[62px] font-extrabold leading-[30px] sm:leading-[40px] md:leading-[55px] xl:leading-[66px] text-[#FA7B1E] mt-2 md:mt-4`}
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
@@ -54,7 +54,7 @@ export default function HeroSection() {
 
           {/* Description */}
           <motion.p
-            className={`${manrope.className} xl:mt-6 text-[12px] sm:text-[14px] md:text-[16px] xl:text-[18px] font-medium text-white`}
+            className={`${manrope.className} mt-4 lg:mt-2 xl:mt-6 text-[12px] sm:text-[14px] md:text-[16px] xl:text-[18px] font-medium text-white`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -71,29 +71,29 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <button className={`${poppins.className} bg-[#EE7200] text-[14px] md:text-[18px] hover:bg-orange-600 transition text-white font-semibold px-7 py-3 rounded-full`}>
+            <button className={`${poppins.className} bg-[#EE7200] whitespace-nowrap text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] hover:bg-orange-600 transition text-white font-semibold px-5 py-2 md:px-7 md:py-3 rounded-full`}>
               BOOK A DEMO
             </button>
 
-            <button className={`${poppins.className} flex items-center gap-2 text-[18px] font-bold hover:underline`}>
+            <button className={`${poppins.className} flex items-center gap-2 whitespace-nowrap text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] font-bold hover:underline`}>
               SEE IT IN ACTION <HiArrowRight size={18} />
             </button>
           </motion.div>
 
           {/* checklist */}
           <motion.ul
-            className="mt-8 space-y-2 text-sm text-white/80"
+            className="mt-4 xl:mt-8 space-y-2 text-sm text-white/80"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
           >
-            <li className={`${manrope.className} flex items-center gap-2 text-[22px] font-medium`}>
+            <li className={`${manrope.className} flex items-center gap-2 text-[15px] md:text-[18px] lg:text-[16px] xl:text-[22px] font-medium`}>
               <RiPriceTag3Fill /> 14-day free trial
             </li>
-            <li className={`${manrope.className} flex items-center gap-2 text-[22px] font-medium`}>
+            <li className={`${manrope.className} flex items-center gap-2 text-[15px] md:text-[18px] lg:text-[16px] xl:text-[22px] font-medium`}>
               <RiPriceTag3Fill /> No credit card
             </li>
-            <li className={`${manrope.className} flex items-center gap-2 text-[22px] font-medium`}>
+            <li className={`${manrope.className} flex items-center gap-2 text-[15px] md:text-[18px] lg:text-[16px] xl:text-[22px] font-medium`}>
               <RiPriceTag3Fill /> Works offline
             </li>
           </motion.ul>
@@ -101,7 +101,7 @@ export default function HeroSection() {
 
         {/* ================= RIGHT IMAGE ================= */}
         <motion.div
-          className="relative"
+          className="relative -mt-[90px] sm:-mt-[200px] lg:-mt-[50px] xl:-mt-[100px]"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}

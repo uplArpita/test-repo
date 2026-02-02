@@ -103,7 +103,7 @@ export default function FieldApp() {
     <section className="relative overflow-hidden bg-slate-100">
       {/* Slanted Blue Background */}
       <div
-        className="absolute inset-0 bg-[#0000A0]"
+        className="absolute -bottom-[2px] left-0 right-0 top-0 bg-[#0000A0]"
         style={{
           clipPath:
             typeof window !== "undefined" && window.innerWidth < 768
@@ -228,38 +228,33 @@ function Feature({
       onClick={onClick}
       whileHover={{ y: -4 }}
       whileTap={{ scale: 0.97 }}
-      // className={`flex gap-4 w-full items-start transition ${right ? "sm:flex-row-reverse text-start" : "text-start sm:text-end sm:flex-row-reverse sm:flex-row "
-      //   }`}
-      className={`flex gap-4 w-full items-start transition
-  flex-row
-  ${right ? "sm:flex-row-reverse sm:text-start" : "sm:flex-row-reverse sm:text-end"}
-`}
-
+      className={`flex w-full items-start gap-4 transition ${right ? "sm:flex-row-reverse text-start" : "sm:flex-row text-start sm:text-end"
+        }`}
     >
       {/* TEXT */}
-      <div>
-        <h4
-          className={`${PlusJakartaSans.className} font-extrabold text-[14px] sm:text-[16px] md:text-[18px] lg:txt-[20px] xl:text-[24px] text-white`}
-        >
+      <div className="order-2 sm:order-none">
+        <h4 className={`${PlusJakartaSans.className} font-extrabold text-white`}>
           {item.title}
         </h4>
-        <p
-          className={`${PlusJakartaSans.className} text-[12px] md:text-[14px] lg:text-[16px] xl:text-[18px] font-medium text-white mt-1 max-w-[260px] md:max-w-xs`}
-        >
+        <p className={`${PlusJakartaSans.className} text-white mt-1 max-w-xs`}>
           {item.desc}
         </p>
       </div>
 
       {/* ICON */}
       <div
-        className={`p-2 lg:p-3 xl:p-5 rounded-lg flex items-center justify-center ${active ? "bg-[#1F66DC]" : "bg-white"
+        className={`order-1 sm:order-none p-2 sm:p-3 lg:p-3 xl:p-5 rounded-lg flex items-center justify-center ${active ? "bg-[#1F66DC]" : "bg-white"
           }`}
       >
         <Icon
-          // size={30}
-          className={active ? "text-white text-[12px] md:text-[16px] lg:text-[18px] xl:text-[20px]" : "text-[#1F66DC] text-[12px] md:text-[16px] lg:text-[18px] xl:text-[20px]"}
+          className={
+            active
+              ? "text-white text-[16px] md:text-[16px] lg:text-[18px] xl:text-[20px]"
+              : "text-[#1F66DC] text-[16px] md:text-[16px] lg:text-[18px] xl:text-[20px]"
+          }
         />
       </div>
     </motion.button>
+
   );
 }

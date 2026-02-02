@@ -51,10 +51,10 @@ export default function CrewUses() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <h1 className={`${PlusJakartaSans.className} text-[38px] sm:text-[45px] leading-tight font-extrabold text-[#2F1C6A]`}>
+          <h1 className={`${PlusJakartaSans.className} text-[25px] sm:text-[30px] md:text-[38px] lg:text-[45px] leading-tight font-extrabold text-[#2F1C6A]`}>
             Your Crews Will Actually <br /> Use This
           </h1>
-          <p className={`${manrope.className} mt-4 text-[#909193] text-[18px] max-w-[600px] mx-auto`}>
+          <p className={`${manrope.className} mt-4 text-[#909193] text-[14px] md:text-[16px] lg:text-[18px] max-w-[600px] mx-auto`}>
             We know — you’ve tried apps before. Crews complained.
             Too complicated. Too slow. Didn’t work at the job site.
             This one’s different.
@@ -123,18 +123,18 @@ export default function CrewUses() {
 
         {/* BUTTONS */}
         <motion.div
-          className="flex items-center gap-5 mt-16"
+          className="flex items-center gap-5"
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
+          <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] whitespace-nowrap text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
             BOOK A DEMO
           </button>
 
-          <button className={`${poppins.className} text-[#305EFF] font-bold text-[18px] flex items-center gap-1`}>
+          <button className={`${poppins.className} text-[#305EFF] whitespace-nowrap font-bold text-[18px] flex items-center gap-1`}>
             LEARN MORE →
           </button>
         </motion.div>

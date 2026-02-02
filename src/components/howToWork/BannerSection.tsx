@@ -29,9 +29,9 @@ export default function BannerSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className={`${PlusJakartaSans.className} text-[35px] md:text-[45px] font-extrabold`}
+            className={`${PlusJakartaSans.className} text-[25px] sm:text-[35px] md:text-[45px] font-extrabold`}
           >
-            See How CrewPather <br />
+            See How CrewPather
             Works
           </motion.h2>
 
@@ -40,7 +40,7 @@ export default function BannerSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className={`${manrope.className} mt-4 text-[18px] font-medium`}
+            className={`${manrope.className} mt-4 text-[14px] sm:text-[16px] md:text-[18px] font-medium`}
           >
             2 minutes. No sales pitch. Just the real workflow.
           </motion.p>
@@ -113,7 +113,7 @@ export default function BannerSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className={`${manrope.className} mt-10 text-[18px] font-medium`}
+            className={`${manrope.className} mt-10 text-[14px] sm:text-[16px] md:text-[18px] font-medium`}
           >
             Don&apos;t have 2 minutes? <br />
             Scroll down for the quick version.

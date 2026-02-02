@@ -103,10 +103,10 @@ export default function NewWeek() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           viewport={{ once: true }}
         >
-          <h2 className={`${PlusJakartaSans.className} text-[45px] font-extrabold text-[#1A1E46]`}>
+          <h2 className={`${PlusJakartaSans.className} text-[25px] md:text-[35px] lg:text-[45px] font-extrabold text-[#1A1E46]`}>
             Your New Week
           </h2>
-          <p className={`${manrope.className} text-[18px] font-medium text-[#909193] mt-2`}>
+          <p className={`${manrope.className} text-[16px] lg:text-[18px] font-medium text-[#909193] mt-2`}>
             How your Monday–Friday changes with CrewPather
           </p>
         </motion.div>
@@ -129,17 +129,17 @@ export default function NewWeek() {
                   {item.badge}
                 </span>
 
-                <h4 className={`${manrope.className} text-[#DC3545] font-extrabold mb-2 text-[18px] xl:text-[22px]`}>
+                <h4 className={`${manrope.className} text-[#DC3545] font-extrabold mb-2 text-[14px] sm:text-[16px] md:text-[18px] xl:text-[22px]`}>
                   {item.before.title}
                 </h4>
-                <p className={`${manrope.className} text-[18px] xl:text-[22px] font-medium text-[#52476E] leading-relaxed mb-6 whitespace-pre-line`}>
+                <p className={`${manrope.className} text-[14px] sm:text-[16px] md:text-[18px] xl:text-[22px] font-medium text-[#52476E] leading-relaxed mb-6 whitespace-pre-line`}>
                   {item.before.text}
                 </p>
 
-                <h4 className={`${manrope.className} text-[#00C853] font-extrabold mb-2 text-[18px] xl:text-[22px]`}>
+                <h4 className={`${manrope.className} text-[#00C853] font-extrabold mb-2 text-[14px] sm:text-[16px] md:text-[18px] xl:text-[22px]`}>
                   {item.after.title}
                 </h4>
-                <p className={`${manrope.className} text-[18px] xl:text-[22px] font-medium text-[#52476E] leading-relaxed whitespace-pre-line`}>
+                <p className={`${manrope.className} text-[14px] sm:text-[16px] md:text-[18px] xl:text-[22px] font-medium text-[#52476E] leading-relaxed whitespace-pre-line`}>
                   {item.after.text}
                 </p>
               </div>

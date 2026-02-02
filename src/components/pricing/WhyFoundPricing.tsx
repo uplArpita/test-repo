@@ -72,14 +72,14 @@ export default function WhyFoundPricing() {
         {/* Heading */}
         <motion.h2
           variants={fadeUp}
-          className={`${PlusJakartaSans.className} text-[30px] md:text-[35px] xl:text-[45px] font-extrabold text-[#2F1C6A]`}
+          className={`${PlusJakartaSans.className} text-[25px] sm:text-[30px] md:text-[35px] xl:text-[45px] font-extrabold text-[#2F1C6A]`}
         >
           Why "Founding Customer" Pricing?
         </motion.h2>
 
         <motion.p
           variants={fadeUp}
-          className={`${manrope.className} mt-3 max-w-[500px] text-[18px] font-medium text-[#909193]`}
+          className={`${manrope.className} mt-3 max-w-[500px] text-[14px] sm:text-[16px] md:text-[18px] font-medium text-[#909193]`}
         >
           We're launching CrewPather and looking for our first 20 customers
           who want to shape the product with us.

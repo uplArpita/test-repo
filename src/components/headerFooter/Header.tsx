@@ -79,7 +79,7 @@ const Header = () => {
             fixed top-8 left-6 right-6
             max-w-[1400px] mx-auto
             bg-white rounded-full
-            h-[50px] md:h-[64px]
+            h-[35px] sm:h-[50px] md:h-[64px]
             flex items-center justify-between
             px-6 shadow-sm
             z-[100]
@@ -182,7 +182,7 @@ const Header = () => {
             exit="exit"
             className="fixed top-0 right-0 h-full w-[280px] bg-white z-[100]"
           >
-            <div className="flex items-center justify-end p-5 border-b">
+            <div className="flex items-center justify-end p-5 border-b border-gray-300">
               <button
                 onClick={() => setOpen(false)}
                 className="text-2xl text-gray-600 px-4"
@@ -222,7 +222,7 @@ const Header = () => {
                 <Link href="/subscription">
                   <motion.button
                     variants={navItem}
-                    className="mt-4 bg-[#EE7200] text-white font-bold px-3 py-3 rounded-full"
+                    className="mt-4 bg-[#EE7200] text-white text-[10px] sm:text-[14px] lg:text-[18px] font-bold px-5 py-3 rounded-full"
                   >
                     BOOK A DEMO
                   </motion.button>

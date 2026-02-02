@@ -19,32 +19,32 @@ const ContactSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <h2 className={`${PlusJakartaSans.className} text-[35px] xl:text-[45px] font-extrabold text-[#1A1E46] leading-[42px] xl:leading-[52px]`}>
+          <h2 className={`${PlusJakartaSans.className} text-[20px] sm:text-[25px] md:text-[35px] xl:text-[45px] font-extrabold text-[#1A1E46] leading-[42px] xl:leading-[52px]`}>
             Have Questions or Need Help?
           </h2>
 
-          <p className={`${manrope.className} mt-4 text-[16px] xl:text-[18px] text-[#909193] max-w-sm`}>
+          <p className={`${manrope.className} mt-4 text-[14px] md:text-[16px] xl:text-[18px] text-[#909193] max-w-sm`}>
             Our team is here to support you. Reach out anytime — we respond quickly.
           </p>
 
-          <div className="mt-14 xl:mt-28 space-y-6">
+          <div className="mt-10 sm:mt-14 xl:mt-28 space-y-6">
             <div>
-              <p className={`${manrope.className} text-[#1A1E46B2] text-[16px] xl:text-[18px] font-medium`}>Phone</p>
-              <p className={`${PlusJakartaSans.className} font-extrabold text-[#1A1E46] text-[20px] xl:text-[25px]`}>
+              <p className={`${manrope.className} text-[#1A1E46B2] text-[14px] md:text-[16px] xl:text-[18px] font-medium`}>Phone</p>
+              <p className={`${PlusJakartaSans.className} font-extrabold text-[#1A1E46] text-[16px] sm:text-[18px] md:text-[20px] xl:text-[25px]`}>
                 (845) 745-745
               </p>
             </div>
 
             <div>
-              <p className={`${manrope.className} text-[#1A1E46B2] text-[16px] xl:text-[18px] font-medium`}>Email</p>
-              <p className={`${PlusJakartaSans.className} font-extrabold text-[20px] xl:text-[25px] text-[#1A1E46]`}>
+              <p className={`${manrope.className} text-[#1A1E46B2] text-[14px] md:text-[16px] xl:text-[18px] font-medium`}>Email</p>
+              <p className={`${PlusJakartaSans.className} font-extrabold text-[16px] sm:text-[18px] md:text-[20px] xl:text-[25px] text-[#1A1E46]`}>
                 support@crewpatherr.com
               </p>
             </div>
 
             <div>
-              <p className={`${manrope.className} text-[#1A1E46B2] text-[16px] xl:text-[18px] font-medium`}>Office Hours</p>
-              <p className={`${PlusJakartaSans.className} text-[20px] xl:text-[25px] font-extrabold text-[#1A1E46]`}>
+              <p className={`${manrope.className} text-[#1A1E46B2] text-[14px] md:text-[16px] xl:text-[18px] font-medium`}>Office Hours</p>
+              <p className={`${PlusJakartaSans.className} text-[16px] sm:text-[18px] md:text-[20px] xl:text-[25px] font-extrabold text-[#1A1E46]`}>
                 8 AM – 6 PM (Mon–Sat)
               </p>
             </div>

@@ -37,7 +37,7 @@ const page = () => {
         </div>
         <div className="relative">
           {/* This empty spacer keeps layout flow */}
-          <div className="h-[100px] md:h-[150px] xl:h-[200px]"></div>
+          <div className="hidden sm:block h-[100px] md:h-[150px] xl:h-[200px]"></div>
 
           {/* Contact floats into RunTrafficControle */}
           <div className="absolute left-0 right-0 -top-[750px] z-20">

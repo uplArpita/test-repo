@@ -38,7 +38,7 @@ const item: Variants = {
 export default function Footer() {
   return (
     <motion.footer
-      className="w-full px-6 pt-20 lg:pt-10 pb-8"
+      className="w-full px-6 md:pt-20 lg:pt-10 pb-8"
       variants={container}
       initial="hidden"
       whileInView="visible"
@@ -59,12 +59,14 @@ export default function Footer() {
         >
           {/* Left Content */}
           <motion.div variants={item}>
-            <Image
+            <div className="w-[200px]">
+              <Image
               src={logo}
               alt="CrewPather"
               className="mb-4"
               priority
             />
+            </div>
             <p
               className={`${PlusJakartaSans.className} max-w-sm text-[16px] text-[#303030] font-normal leading-relaxed`}
             >
