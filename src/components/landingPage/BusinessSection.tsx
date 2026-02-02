@@ -1,26 +1,47 @@
+"use client";
+
 import Image from "next/image";
-import business from "../../../public/Image/business.png"
+import business from "../../../public/Image/business.png";
 import { manrope, PlusJakartaSans } from "@/src/utils/fonts";
+import { motion } from "framer-motion";
 
 const BusinessSection = () => {
     return (
-        <section className="w-full flex justify-center py-16 px-6 bg-white">
+        <motion.section
+            className="w-full flex justify-center py-16 px-6 bg-white"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+        >
             <div className="flex flex-col md:flex-row max-w-[1400px] w-full rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] overflow-hidden">
 
                 {/* Left Image Section */}
-                <div className="flex md:items-center w-full md:w-auto overflow-hidden">
+                <motion.div
+                    className="flex md:items-center w-full md:w-auto overflow-hidden"
+                    initial={{ x: -40, opacity: 0 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                >
                     <Image
-                        src={business} // replace with your image path
+                        src={business}
                         alt="Founder"
                         width={360}
                         height={420}
                         className="object-contain w-full h-auto md:w-auto md:h-auto"
                         priority
                     />
-                </div>
+                </motion.div>
 
                 {/* Right Content Section */}
-                <div className="bg-white flex-1 px-10 py-8">
+                <motion.div
+                    className="bg-white flex-1 px-10 py-8"
+                    initial={{ x: 40, opacity: 0 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+                >
                     <h3 className={`${PlusJakartaSans.className} text-[28px] lg:text-[32px] xl:text-[35px] font-semibold text-[#23282B] mb-4`}>
                         We Know This Business
                     </h3>
@@ -40,7 +61,13 @@ const BusinessSection = () => {
                     </p>
 
                     {/* Founder Info */}
-                    <div className="flex items-start gap-3">
+                    <motion.div
+                        className="flex items-start gap-3"
+                        initial={{ y: 20, opacity: 0 }}
+                        whileInView={{ y: 0, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+                    >
                         <span className="w-[3px] h-[42px] bg-[#EE7200]" />
                         <div>
                             <p className={`${PlusJakartaSans.className} text-[16px] lg:text-[18px] xl:text-[24px] font-semibold text-[#1A1A2E]`}>
@@ -50,10 +77,10 @@ const BusinessSection = () => {
                                 Founder
                             </p>
                         </div>
-                    </div>
-                </div>
+                    </motion.div>
+                </motion.div>
             </div>
-        </section>
+        </motion.section>
     );
 };
 

@@ -2,6 +2,7 @@
 
 import { manrope, PlusJakartaSans } from "@/src/utils/fonts";
 import { FiMonitor, FiSmartphone, FiHeadphones } from "react-icons/fi";
+import { motion, type Variants } from "framer-motion";
 
 const features = [
   {
@@ -45,32 +46,96 @@ const features = [
   },
 ];
 
+/* ---------------- FRAMER MOTION VARIANTS ---------------- */
+
+const sectionVariant: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.6 },
+  },
+};
+
+const gridVariant: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const cardVariant: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  },
+};
+
+const iconVariant: Variants = {
+  hidden: { scale: 0 },
+  visible: {
+    scale: 1,
+    transition: {
+      type: "spring" as const,
+      stiffness: 120,
+    },
+  },
+};
+
 export default function WhatIncluded() {
   return (
-    <section className="w-full pb-10 px-6 bg-white">
+    <motion.section
+      variants={sectionVariant}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="w-full pb-10 px-6 bg-white"
+    >
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
-        <h2 className={`${PlusJakartaSans.className} text-[45px] font-extrabold text-[#2F1C6A]`}>
+        <h2
+          className={`${PlusJakartaSans.className} text-[45px] font-extrabold text-[#2F1C6A]`}
+        >
           What's Included
         </h2>
-        <p className={`${manrope.className} text-[#909193] font-medium text-[18px] mt-2`}>
+        <p
+          className={`${manrope.className} text-[#909193] font-medium text-[18px] mt-2`}
+        >
           Everything you need. Nothing held back.
         </p>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+        <motion.div
+          variants={gridVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12"
+        >
           {features.map((card, i) => (
-            <div
+            <motion.div
               key={i}
+              variants={cardVariant}
               className="border border-gray-200 rounded-xl p-8 bg-white"
             >
               {/* Icon */}
-              <div className="w-16 h-16 rounded-full bg-[#0000A0] flex items-center justify-center">
+              <motion.div
+                variants={iconVariant}
+                className="w-16 h-16 rounded-full bg-[#0000A0] flex items-center justify-center"
+              >
                 <card.icon className="text-white text-2xl" />
-              </div>
+              </motion.div>
 
               {/* Title */}
-              <h3 className={`${PlusJakartaSans.className} text-[26px] text-[#1A1E46] font-bold mt-6`}>
+              <h3
+                className={`${PlusJakartaSans.className} text-[26px] text-[#1A1E46] font-bold mt-6`}
+              >
                 {card.title}
               </h3>
 
@@ -86,12 +151,10 @@ export default function WhatIncluded() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }
-
-// (17% 69%, 100% 100%, 0 100%, 0 92%)

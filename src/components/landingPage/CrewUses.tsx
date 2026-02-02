@@ -1,10 +1,12 @@
-import Image from "next/image"
-import { FiWifiOff, FiSquare, FiClock } from "react-icons/fi"
-import crewuse from "../../../public/Image/crewuse.png"
-import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts"
-import icon1 from "../../../public/Image/icon1.png"
-import icon2 from "../../../public/Image/icon2.png"
-import icon3 from "../../../public/Image/icon3.png"
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import crewuse from "../../../public/Image/crewuse.png";
+import { manrope, PlusJakartaSans, poppins } from "@/src/utils/fonts";
+import icon1 from "../../../public/Image/icon1.png";
+import icon2 from "../../../public/Image/icon2.png";
+import icon3 from "../../../public/Image/icon3.png";
 
 const features = [
   {
@@ -22,16 +24,33 @@ const features = [
     title: "2-Minute Setup",
     desc: "Download, log in, done. No training. No manual. If they can text, they can use this.",
   },
-]
+];
+
+// animations
+const fadeUp = {
+  hidden: { opacity: 0, y: 60 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const fadeSide = (dir: "left" | "right") => ({
+  hidden: { opacity: 0, x: dir === "left" ? -80 : 80 },
+  visible: { opacity: 1, x: 0 },
+});
 
 export default function CrewUses() {
   return (
-    // <section className="relative overflow-hidden bg-white crew-white-angle -mt-[250px] xl:-mt-[350px] z-20">
     <section className="relative overflow-hidden bg-white -mt-[10px]">
-
       <div className="relative max-w-[1400px] mx-auto px-6 pb-24">
+
         {/* HEADING */}
-        <div className="text-center ">
+        <motion.div
+          className="text-center"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <h1 className={`${PlusJakartaSans.className} text-[38px] sm:text-[45px] leading-tight font-extrabold text-[#2F1C6A]`}>
             Your Crews Will Actually <br /> Use This
           </h1>
@@ -40,16 +59,26 @@ export default function CrewUses() {
             Too complicated. Too slow. Didn’t work at the job site.
             This one’s different.
           </p>
-        </div>
+        </motion.div>
 
         {/* CONTENT */}
         <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
           {/* LEFT */}
-          <div className="space-y-5">
-            {features?.map((item, i) => (
-              <div
+          <motion.div
+            className="space-y-5"
+            variants={fadeSide("left")}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            {features.map((item, i) => (
+              <motion.div
                 key={i}
                 className="flex items-start gap-4 bg-[#F8F9FC] rounded-xl shadow-sm p-5"
+                variants={fadeUp}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
               >
                 <div className="w-9 h-9 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-lg bg-[#0000A0] flex items-center justify-center shrink-0 relative">
                   <Image
@@ -69,14 +98,19 @@ export default function CrewUses() {
                     {item.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           {/* RIGHT */}
-          <div className="relative flex justify-center w-full">
-
-            {/* PHONE */}
+          <motion.div
+            className="relative flex justify-center w-full"
+            variants={fadeSide("right")}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
             <Image
               src={crewuse}
               alt="App preview"
@@ -84,10 +118,18 @@ export default function CrewUses() {
               height={700}
               className="relative z-10"
             />
-          </div>
+          </motion.div>
         </div>
+
         {/* BUTTONS */}
-        <div className="flex items-center gap-5">
+        <motion.div
+          className="flex items-center gap-5 mt-16"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
           <button className={`${poppins.className} px-6 py-3 bg-[#EE7200] text-white rounded-full text-[14px] md:text-[18px] font-bold hover:bg-orange-600 transition`}>
             BOOK A DEMO
           </button>
@@ -95,8 +137,9 @@ export default function CrewUses() {
           <button className={`${poppins.className} text-[#305EFF] font-bold text-[18px] flex items-center gap-1`}>
             LEARN MORE →
           </button>
-        </div>
+        </motion.div>
+
       </div>
     </section>
-  )
+  );
 }
