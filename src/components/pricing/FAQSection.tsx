@@ -33,9 +33,9 @@ export default function FAQSection() {
 
       {/* Slant */}
       <div
-        className="absolute -bottom-1 left-0 right-0 top-0 bg-[#0000A0]"
+        className="absolute left-0 right-0 top-0 h-[900px] bg-[#0000A0]"
         style={{
-          clipPath: "polygon(0 18%, 100% 0, 100% 100%, 0 100%)",
+          clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)",
         }}
       />
 
