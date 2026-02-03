@@ -84,7 +84,10 @@ const SolveSection = () => {
             <div
                 className="absolute inset-0 bg-[#0000A0]"
                 style={{
-                    clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 100%)",
+                    clipPath:
+                        typeof window !== "undefined" && window.innerWidth < 768
+                            ? "polygon(0 0, 100% 5%, 100% 100%, 0 100%)"
+                            : "polygon(0 0, 100% 2%, 100% 100%, 0 100%)",
                 }}
             />
 
@@ -100,10 +103,10 @@ const SolveSection = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.7 }}
                     >
-                        <h2 className={`${PlusJakartaSans.className} text-white text-[35px] sm:text-[45px] font-extrabold`}>
+                        <h2 className={`${PlusJakartaSans.className} text-white text-[25px] md:text-[35px] lg:text-[45px] font-extrabold`}>
                             How CrewPather Solves It
                         </h2>
-                        <p className={`${manrope.className} text-[#F0F0F0] text-[15px] sm:text-[18px] font-medium mt-3 max-w-xl`}>
+                        <p className={`${manrope.className} text-[#F0F0F0] text-[14px] md:text-[15px] lg:text-[18px] font-medium mt-3 max-w-xl`}>
                             From scheduling to timesheets — everything flows smoothly in one
                             connected workflow.
                         </p>
@@ -133,16 +136,16 @@ const SolveSection = () => {
                                         {step.step}
                                     </span>
 
-                                    <h3 className={`${PlusJakartaSans.className} text-[29px] lg:text-[39px] font-semibold mb-4`}>
+                                    <h3 className={`${PlusJakartaSans.className} text-[25px] md:text-[29px] lg:text-[39px] font-semibold mb-4`}>
                                         {step.title}
                                     </h3>
 
-                                    <p className={`${manrope.className} text-[15px] lg:text-[22px] font-medium text-white mb-6`}>
+                                    <p className={`${manrope.className} text-[16px] md:text-[18px] lg:text-[22px] font-medium text-white mb-6`}>
                                         {step.problem}
                                     </p>
 
                                     {step.description && (
-                                        <p className={`${manrope.className} text-[15px] lg:text-[22px] text-white font-medium mb-6`}>
+                                        <p className={`${manrope.className} text-[16px] md:text-[18px] lg:text-[22px] text-white font-medium mb-6`}>
                                             {step.description}
                                         </p>
                                     )}

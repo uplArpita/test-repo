@@ -38,7 +38,7 @@ const item: Variants = {
 export default function Footer() {
   return (
     <motion.footer
-      className="w-full px-6 pt-20 lg:pt-10 pb-8"
+      className="w-full px-6 md:pt-20 lg:pt-10 pb-8"
       variants={container}
       initial="hidden"
       whileInView="visible"
@@ -59,12 +59,14 @@ export default function Footer() {
         >
           {/* Left Content */}
           <motion.div variants={item}>
-            <Image
+            <div className="w-[200px]">
+              <Image
               src={logo}
               alt="CrewPather"
               className="mb-4"
               priority
             />
+            </div>
             <p
               className={`${PlusJakartaSans.className} max-w-sm text-[16px] text-[#303030] font-normal leading-relaxed`}
             >
@@ -79,9 +81,9 @@ export default function Footer() {
               Company
             </h4>
             <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="#">Home</Link></li>
-              <li><Link href="#">How it works</Link></li>
-              <li><Link href="#">Pricing</Link></li>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/how-it-works">How it works</Link></li>
+              <li><Link href="/pricing">Pricing</Link></li>
             </ul>
           </motion.div>
 
@@ -91,7 +93,7 @@ export default function Footer() {
               Company
             </h4>
             <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="#">ROI calculator</Link></li>
+              <li><Link href="/#roi-calculator">ROI calculator</Link></li>
               <li><Link href="#">Book a Demo</Link></li>
             </ul>
           </motion.div>

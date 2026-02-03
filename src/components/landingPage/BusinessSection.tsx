@@ -42,21 +42,21 @@ const BusinessSection = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
                 >
-                    <h3 className={`${PlusJakartaSans.className} text-[28px] lg:text-[32px] xl:text-[35px] font-semibold text-[#23282B] mb-4`}>
+                    <h3 className={`${PlusJakartaSans.className} text-[25px] md:text-[28px] lg:text-[32px] xl:text-[35px] font-semibold text-[#23282B] mb-4`}>
                         We Know This Business
                     </h3>
 
-                    <p className={`${manrope.className} text-[18px] lg:text-[20px] xl:text-[22px] font-medium leading-[35px] md:leading-[25px] lg:leading-[35px] xl:leading-[44px] text-[#52476E] mb-2 xl:mb-4`}>
+                    <p className={`${manrope.className} text-[16px] md:text-[18px] lg:text-[20px] xl:text-[22px] font-medium leading-[25px] sm:leading-[35px] md:leading-[25px] lg:leading-[35px] xl:leading-[44px] text-[#52476E] mb-2 xl:mb-4`}>
                         After 7 years in traffic control and running our own flagging
                         company for 3 years, we built the tool we always needed.
                     </p>
 
-                    <p className={`${manrope.className} text-[18px] lg:text-[20px] xl:text-[22px] leading-[35px] md:leading-[25px] lg:leading-[35px] xl:leading-[44px] text-[#52476E] mb-2 xl:mb-4`}>
+                    <p className={`${manrope.className} text-[16px] md:text-[18px] lg:text-[20px] xl:text-[22px] leading-[25px] sm:leading-[35px] md:leading-[25px] lg:leading-[35px] xl:leading-[44px] text-[#52476E] mb-2 xl:mb-4`}>
                         The morning chaos. The no-shows. The payroll disputes. We lived all
                         of it.
                     </p>
 
-                    <p className={`${manrope.className} text-[18px] lg:text-[20px] xl:text-[22px] leading-[35px] md:leading-[25px] lg:leading-[35px] xl:leading-[44px] text-[#52476E] mb-2 xl:mb-6`}>
+                    <p className={`${manrope.className} text-[16px] md:text-[18px] lg:text-[20px] xl:text-[22px] leading-[25px] sm:leading-[35px] md:leading-[25px] lg:leading-[35px] xl:leading-[44px] text-[#52476E] mb-2 xl:mb-6`}>
                         CrewPather is what finally fixed it.
                     </p>
 

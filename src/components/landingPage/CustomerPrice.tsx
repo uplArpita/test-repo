@@ -34,7 +34,7 @@ const CustomerPrice = () => {
 
   return (
     <motion.section
-      className="w-full py-16"
+      className="w-full py-6 sm:py-16"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
@@ -52,17 +52,17 @@ const CustomerPrice = () => {
           <h2
             className={`
               ${PlusJakartaSans.className}
-              text-[35px] md:text-[45px] font-extrabold
+              text-[25px] sm:text-[35px] md:text-[45px] font-extrabold
               ${isPricingPage ? "text-white" : "text-[#1A1E46]"}
             `}
           >
             Founding Customer Pricing <span>(50% Off)</span>
           </h2>
 
-          <p className={`${manrope.className} mt-4 text-[18px] font-medium ${textColor}`}>
+          <p className={`${manrope.className} mt-4 text-[14px] md:text-[16px] lg:text-[18px] font-medium ${textColor}`}>
             Be one of the first 20 companies to shape CrewPartner — and lock in lifetime savings.
           </p>
-          <p className={`${manrope.className} mt-2 text-[18px] font-medium ${textColor}`}>
+          <p className={`${manrope.className} mt-2 text-[14px] md:text-[16px] lg:text-[18px] font-medium ${textColor}`}>
             Simple flat pricing. No per-user fees. No hidden charges.
           </p>
 
@@ -71,11 +71,10 @@ const CustomerPrice = () => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setBilling("monthly")}
-              className={`${poppins.className} px-5 py-2 text-[16px] font-semibold rounded-full transition ${
-                billing === "monthly"
+              className={`${poppins.className} px-5 py-2 text-[12px] md:text-[14px] lg:text-[16px] font-semibold rounded-full transition ${billing === "monthly"
                   ? "bg-[#0000A0] text-white"
                   : "text-gray-500"
-              }`}
+                }`}
             >
               Monthly
             </motion.button>
@@ -83,11 +82,10 @@ const CustomerPrice = () => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setBilling("annual")}
-              className={`px-5 py-2 text-sm rounded-full transition ${
-                billing === "annual"
+              className={`px-5 py-2 text-[12px] md:text-[14px] lg:text-[16px] rounded-full transition ${billing === "annual"
                   ? "bg-[#0000A0] text-white"
                   : "text-gray-500"
-              }`}
+                }`}
             >
               Annual
             </motion.button>
@@ -121,46 +119,50 @@ const CustomerPrice = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h3 className={`${PlusJakartaSans.className} text-[20px] lg:text-[26px] font-semibold text-[#0C0435] flex items-center justify-center`}>
+              <h3 className={`${PlusJakartaSans.className} text-[16px] sm:text-[18px] md:text-[20px] lg:text-[26px] font-semibold text-[#0C0435] flex items-center justify-center`}>
                 Founding Customer Rate
               </h3>
 
               <div className="mt-4 flex items-center justify-center gap-2">
                 <span className={`${PlusJakartaSans.className} relative inline-flex text-[#0C0435]`}>
-                  <span className="absolute -top-2 left-0 text-[24px] font-extrabold">$</span>
+                  <span className="absolute -top-2 left-0 text-[16px] sm:text-[18px] md:text-[20px] lg:text-[24px] font-extrabold">$</span>
                   <motion.span
                     key={billing}
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.3 }}
-                    className="pl-4 text-[55px] lg:text-[65px] font-extrabold leading-none"
+                    className="pl-4 text-[35px] sm:text-[45px] md:text-[55px] lg:text-[65px] font-extrabold leading-none"
                   >
                     {PRICING[billing].price}
                   </motion.span>
                 </span>
-                <span className={`${PlusJakartaSans.className} text-[20px] font-bold text-[#2F1C6A] mb-1`}>
+                <span className={`${PlusJakartaSans.className} text-[16px] sm:text-[18px] md:text-[20px] lg:text-[24px] mt-3 lg:mt-6 font-bold text-[#2F1C6A] mb-1`}>
                   {PRICING[billing].period}
                 </span>
               </div>
 
-              <p className={`${PlusJakartaSans.className} mt-2 text-[20px] font-bold text-[#0C0435] text-center`}>
+              <p className={`${PlusJakartaSans.className} mt-2 text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px]  font-bold text-[#0C0435] text-center`}>
                 Regular price <br />
                 <span className="line-through">{PRICING[billing].regular}</span>
               </p>
 
-              <div className={`${PlusJakartaSans.className} mt-3 px-4 py-1 text-[18px] lg:text-[20px] font-semibold bg-green-100 text-[#00C871] rounded-full text-center`}>
-                {PRICING[billing].badge}
+              <div className="flex items-center justify-center">
+                <div className={`${PlusJakartaSans.className} w-full sm:w-[50%] md:w-full mt-3 px-4 py-1 text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] font-semibold bg-green-100 text-[#00C871] rounded-full text-center`}>
+                  {PRICING[billing].badge}
+                </div>
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className={`${poppins.className} mt-6 w-full bg-[#EE7200] text-white text-[18px] font-bold py-3 rounded-full`}
-              >
-                BOOK A DEMO
-              </motion.button>
+              <div className="flex items-center justify-center">
+                <motion.button
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={`${poppins.className} mt-6 w-[50%] md:w-full bg-[#EE7200] hover:bg-orange-600 cursor-pointer transition whitespace-nowrap text-white text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px]  font-bold py-3 rounded-full`}
+                >
+                  BOOK A DEMO
+                </motion.button>
+              </div>
 
-              <p className="mt-3 text-[18px] text-[#565656] text-center">
+              <p className="mt-3 text-[12px] sm:text-[14px] md:text-[16px] lg:text-[18px] text-[#565656] text-center">
                 14-day free trial unlocks after demo <br /> no credit card.
               </p>
             </motion.div>
@@ -173,11 +175,11 @@ const CustomerPrice = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h4 className={`${PlusJakartaSans.className} font-bold text-[20px] text-[#0C0435]`}>
+              <h4 className={`${PlusJakartaSans.className} font-bold text-[16px] md:text-[18px] lg:text-[20px] text-[#0C0435]`}>
                 What’s Included:
               </h4>
 
-              <ul className={`${manrope.className} mt-4 space-y-3 text-[18px] font-medium text-[#565656]`}>
+              <ul className={`${manrope.className} mt-4 space-y-3 text-[14px] md:text-[16px] lg:text-[18px] font-medium text-[#565656]`}>
                 {[
                   "Unlimited flaggers (no per-user fees)",
                   "Web + Mobile apps",
@@ -193,7 +195,7 @@ const CustomerPrice = () => {
                 ))}
               </ul>
 
-              <button className={`${poppins.className} mt-4 text-[17px] text-[#305EFF] font-extrabold`}>
+              <button className={`${poppins.className} mt-4 text-[12px] md:text-[15px] lg:text-[17px] text-[#305EFF] font-extrabold`}>
                 SEE FULL PRICING
               </button>
 
@@ -207,7 +209,7 @@ const CustomerPrice = () => {
                     className="h-full bg-[#EE7200] rounded-full"
                   />
                 </div>
-                <p className={`${manrope.className} mt-2 text-[18px] text-[#565656] font-medium`}>
+                <p className={`${manrope.className} mt-2 text-[14px] md:text-[16px] lg:text-[18px] text-[#565656] font-medium`}>
                   <span className="text-[#EE7200] font-bold">8 of 20</span>{" "}
                   founding customer spots filled
                 </p>

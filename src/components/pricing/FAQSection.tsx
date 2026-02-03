@@ -33,9 +33,9 @@ export default function FAQSection() {
 
       {/* Slant */}
       <div
-        className="absolute -bottom-1 left-0 right-0 top-0 bg-[#0000A0]"
+        className="absolute left-0 right-0 top-0 h-[900px] bg-[#0000A0]"
         style={{
-          clipPath: "polygon(0 18%, 100% 0, 100% 100%, 0 100%)",
+          clipPath: "polygon(0 15%, 100% 0, 100% 100%, 0 100%)",
         }}
       />
 
@@ -48,11 +48,11 @@ export default function FAQSection() {
         className="relative z-10 mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-2 gap-16 px-6 items-start"
       >
         {/* LEFT */}
-        <div className="w-[500px]">
-          <h2 className={`${PlusJakartaSans.className} text-white text-[45px] leading-tight font-extrabold`}>
+        <div className="w-full sm:w-[500px]">
+          <h2 className={`${PlusJakartaSans.className} text-white text-[25px] sm:text-[35px] md:text-[45px] leading-tight font-extrabold`}>
             Frequently Asked Questions
           </h2>
-          <p className={`${manrope.className} mt-4 text-[#E2ECFF] text-[18px] font-medium max-w-md`}>
+          <p className={`${manrope.className} mt-4 text-[#E2ECFF] text-[14px] sm:text-[16px] md:text-[18px] font-medium max-w-md`}>
             Explore our FAQ section to find answers about Corporate Cards Program
           </p>
         </div>
@@ -66,14 +66,13 @@ export default function FAQSection() {
               <motion.div
                 key={index}
                 layout
-                transition={{ layout: { duration: 0.3, ease: "easeInOut" } }}
                 className="overflow-hidden bg-[#00008A]"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   className="w-full flex items-center justify-between px-6 py-5 text-left"
                 >
-                  <span className={`${PlusJakartaSans.className} text-white text-[20px] font-semibold`}>
+                  <span className={`${PlusJakartaSans.className} text-white text-[16px] sm:text-[18px] md:text-[20px] font-semibold`}>
                     {faq.question}
                   </span>
 
@@ -95,7 +94,7 @@ export default function FAQSection() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="px-6 pb-6 bg-[#0000A0]"
                     >
-                      <p className={`${PlusJakartaSans.className} text-[#E2ECFF] font-medium text-[18px] leading-relaxed`}>
+                      <p className={`${PlusJakartaSans.className} text-[#E2ECFF] font-medium text-[16px] sm:text-[18px] md:text-[18px] leading-relaxed`}>
                         {faq.answer}
                       </p>
                     </motion.div>

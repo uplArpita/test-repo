@@ -267,7 +267,7 @@ const DailyProblemsSection = () => {
                             whileInView={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.4 }}
                             viewport={{ once: true }}
-                            className="mt-8 bg-[#D2EDFF] text-[#0000A0] sm:px-6 py-3 rounded-full text-[10px] sm:text-[14px] md:text-[16px] lg:text-[20px] font-semibold flex items-center justify-center"
+                            className="mt-8 bg-[#D2EDFF] text-[#0000A0] px-3 sm:px-6 py-3 rounded-full text-[10px] sm:text-[14px] md:text-[16px] lg:text-[20px] font-semibold flex items-center justify-center"
                         >
                             👉 {problem.footerNote}
                         </motion.div>

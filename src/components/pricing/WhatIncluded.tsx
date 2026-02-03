@@ -100,12 +100,12 @@ export default function WhatIncluded() {
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <h2
-          className={`${PlusJakartaSans.className} text-[45px] font-extrabold text-[#2F1C6A]`}
+          className={`${PlusJakartaSans.className} text-[25px] md:text-[35px] lg:text-[45px] font-extrabold text-[#2F1C6A]`}
         >
           What's Included
         </h2>
         <p
-          className={`${manrope.className} text-[#909193] font-medium text-[18px] mt-2`}
+          className={`${manrope.className} text-[#909193] font-medium text-[14px] sm:text-[16px] md:text-[18px] mt-2`}
         >
           Everything you need. Nothing held back.
         </p>
@@ -127,14 +127,14 @@ export default function WhatIncluded() {
               {/* Icon */}
               <motion.div
                 variants={iconVariant}
-                className="w-16 h-16 rounded-full bg-[#0000A0] flex items-center justify-center"
+                className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#0000A0] flex items-center justify-center"
               >
                 <card.icon className="text-white text-2xl" />
               </motion.div>
 
               {/* Title */}
               <h3
-                className={`${PlusJakartaSans.className} text-[26px] text-[#1A1E46] font-bold mt-6`}
+                className={`${PlusJakartaSans.className} text-[16px] sm:text-[20px] md:text-[26px] text-[#1A1E46] font-bold mt-6`}
               >
                 {card.title}
               </h3>
@@ -144,7 +144,7 @@ export default function WhatIncluded() {
                 {card.items.map((item, idx) => (
                   <li
                     key={idx}
-                    className={`${manrope.className} flex items-start gap-3 text-[#23282B] font-medium text-[22px]`}
+                    className={`${manrope.className} flex items-start gap-3 text-[#23282B] font-medium text-[16px] sm:text-[18px] md:text-[22px]`}
                   >
                     <span className="text-green-500 text-sm mt-1">✔</span>
                     <span>{item}</span>
