@@ -71,7 +71,7 @@ const CustomerPrice = () => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setBilling("monthly")}
-              className={`${poppins.className} px-5 py-2 text-[12px] md:text-[14px] lg:text-[16px] font-semibold rounded-full transition ${billing === "monthly"
+              className={`${poppins.className} px-5 py-2 text-[12px] md:text-[14px] lg:text-[16px] font-semibold rounded-full transition cursor-pointer ${billing === "monthly"
                   ? "bg-[#0000A0] text-white"
                   : "text-gray-500"
                 }`}
@@ -82,7 +82,7 @@ const CustomerPrice = () => {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => setBilling("annual")}
-              className={`px-5 py-2 text-[12px] md:text-[14px] lg:text-[16px] rounded-full transition ${billing === "annual"
+              className={`px-5 py-2 text-[12px] md:text-[14px] lg:text-[16px] rounded-full transition cursor-pointer ${billing === "annual"
                   ? "bg-[#0000A0] text-white"
                   : "text-gray-500"
                 }`}
