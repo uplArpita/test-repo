@@ -47,10 +47,9 @@ body {
   appearance: none;
   width: 30px;
   height: 30px;
-  background: #ffffff;
+  background: #ffffff !important;
   border-radius: 50%;
   border: 1px solid #D1D5DB;
-  margin-top: -7px;
 }
 
 /* Firefox track */

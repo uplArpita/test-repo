@@ -197,7 +197,7 @@ function SavingsCard({ value, suffix, label }: any) {
 
 function ValueCard({ value, label }: any) {
   return (
-    <div className="border border-[#E6E6E6] rounded-lg px-6 py-4 text-center bg-[#F8F9FC]">
+    <div className="border border-[#E6E6E6] rounded-lg px-6 py-4 text-center bg-[#F8F9FC] w-[280px] max-h-[210px]">
       <div className={`${PlusJakartaSans.className} text-[#305EFF] font-extrabold text-[30px] xl:text-[40px]`}>
         {value}
       </div>
