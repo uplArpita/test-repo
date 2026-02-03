@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 export default function RunTrafficControle() {
   const pathname = usePathname();
   const showSlantedBg = pathname === "/";
+  const isPricingPage = pathname === "/pricing";
 
   function useIsLgDown() {
     const [isLgDown, setIsLgDown] = useState(false);
@@ -37,14 +38,18 @@ export default function RunTrafficControle() {
           className="absolute inset-0 bg-[#0000A0]"
           style={{
             clipPath: isLgDown
-              ? "polygon(0 0, 100% 3%, 100% 100%, 0 100%)"   // 📱 mobile / tablet
-              : "polygon(0 0, 100% 15%, 100% 100%, 0 100%)", // 💻 desktop
+              ? "polygon(0 0, 100% 3%, 100% 100%, 0 100%)"   // mobile
+              : "polygon(0 0, 100% 15%, 100% 100%, 0 100%)", // desktop
           }}
         />
 
       )}
 
-      <div className="relative z-10 max-w-[1500px] mx-auto px-6 pt-16 sm:pt-20 lg:pt-64 pb-[700px]">
+      <div
+        className={`relative z-10 max-w-[1500px] mx-auto px-6 pb-[700px]
+    ${isPricingPage ? "pt-16" : "pt-16 sm:pt-20 lg:pt-64"}
+  `}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
 
           {/* LEFT CONTENT */}

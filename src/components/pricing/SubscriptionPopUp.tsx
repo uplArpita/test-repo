@@ -13,7 +13,7 @@ export default function SubscriptionPopUp() {
             initial={{ opacity: 0, scale: 0.95, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-[760px] bg-white rounded-2xl shadow-xl px-6 lg:px-12 py-8 mb-72 text-center -mt-[100px]"
+            className="relative z-10 w-full max-w-[760px] bg-white rounded-2xl shadow-xl px-6 lg:px-12 py-8 mb- text-center -mt-[100px]"
         >
             {/* Confetti icon */}
             <motion.div
@@ -57,16 +57,6 @@ export default function SubscriptionPopUp() {
             >
                 {/* MOBILE / SM */}
                 <div className="block sm:hidden space-y-4">
-                    {/* Image on top */}
-                    {/* <div className="flex justify-center">
-                        <Image
-                            src={profile}
-                            alt="Founder"
-                            width={220}
-                            height={200}
-                            className="rounded-lg"
-                        />
-                    </div> */}
 
                     {/* List below */}
                     <div className="flex items-center justify-center">

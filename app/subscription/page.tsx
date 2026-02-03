@@ -13,8 +13,8 @@ const page = () => {
         }}
       />
 
-      {/* POPUP LAYER (ABOVE CLIP PATH) */}
-      <div className="relative z-50 flex items-center justify-center min-h-screen top-52">
+      {/* POPUP LAYER */}
+      <div className="relative flex items-center justify-center top-52">
         <SubscriptionPopUp />
       </div>
 

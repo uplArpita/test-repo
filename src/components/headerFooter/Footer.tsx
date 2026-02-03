@@ -8,6 +8,7 @@ import { RiLinkedinFill } from "react-icons/ri";
 import { FaTwitter } from "react-icons/fa";
 import logo from "../../../public/Image/logo.png";
 import { PlusJakartaSans } from "@/src/utils/fonts";
+import { usePathname } from "next/navigation";
 
 /* ---------------- ANIMATION VARIANTS ---------------- */
 const container: Variants = {
@@ -36,9 +37,12 @@ const item: Variants = {
 };
 
 export default function Footer() {
+  const pathname = usePathname();
+
   return (
     <motion.footer
-      className="w-full px-6 md:pt-20 lg:pt-10 pb-8"
+      className={`w-full px-6 md:pt-20 lg:pt-10 pb-8 z-50 ${pathname === "/subscription" ? "mt-64" : ""
+        }`}
       variants={container}
       initial="hidden"
       whileInView="visible"
@@ -61,11 +65,11 @@ export default function Footer() {
           <motion.div variants={item}>
             <div className="w-[200px]">
               <Image
-              src={logo}
-              alt="CrewPather"
-              className="mb-4"
-              priority
-            />
+                src={logo}
+                alt="CrewPather"
+                className="mb-4"
+                priority
+              />
             </div>
             <p
               className={`${PlusJakartaSans.className} max-w-sm text-[16px] text-[#303030] font-normal leading-relaxed`}

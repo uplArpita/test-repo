@@ -132,7 +132,7 @@ const Header = () => {
 
           {/* RIGHT */}
           <div className="flex items-center gap-5">
-            <span className="text-[14px] lg:text-[16px] text-[#0C017B] font-medium cursor-pointer">
+            <span className={`${poppins.className} hidden sm:block text-[14px] lg:text-[16px] text-[#0C017B] font-medium cursor-pointer`}>
               Log in
             </span>
 
@@ -217,6 +217,9 @@ const Header = () => {
                   </motion.div>
                 );
               })}
+              <span className={`${poppins.className} text-[16px] text-[#0C017B] font-medium cursor-pointer`}>
+              Log in
+            </span>
 
               <div className="flex items-center justify-center">
                 <Link href="/subscription">
