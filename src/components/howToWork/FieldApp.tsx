@@ -13,6 +13,7 @@ import {
 } from "react-icons/fi";
 import phone from "../../../public/Image/phone.png";
 import { PlusJakartaSans } from "@/src/utils/fonts";
+import phonecontent1 from "../../../public/Image/phonecontent1.png"
 
 /* ------------------ DATA ------------------ */
 
@@ -22,7 +23,7 @@ const features = [
     side: "left",
     title: "Availability Update",
     desc: "Crew marks availability instantly. No confusion. No last-minute chaos.",
-    image: phone,
+    image: phonecontent1,
     icon: FiCalendar,
   },
   {
@@ -30,7 +31,7 @@ const features = [
     side: "left",
     title: "Mileage & Expenses",
     desc: "Enter odometer readings and receipts in seconds.",
-    image: phone,
+    image: phonecontent1,
     icon: FiDollarSign,
   },
   {
@@ -38,7 +39,7 @@ const features = [
     side: "left",
     title: "Daily Log Form for Leaders",
     desc: "Submit tasks, incidents, and photos without paperwork.",
-    image: phone,
+    image: phonecontent1,
     icon: FiFileText,
   },
   {
@@ -46,7 +47,7 @@ const features = [
     side: "right",
     title: "GPS Check-In/Out",
     desc: "Verified attendance with on-site GPS proof.",
-    image: phone,
+    image: phonecontent1,
     icon: FiMapPin,
   },
   {
@@ -54,7 +55,7 @@ const features = [
     side: "right",
     title: "My Work",
     desc: "Shift time, site, supervisor, and team—all in one place.",
-    image: phone,
+    image: phonecontent1,
     icon: FiBriefcase,
   },
   {
@@ -62,7 +63,7 @@ const features = [
     side: "right",
     title: "Notifications",
     desc: "Shift updates and alerts delivered instantly.",
-    image: phone,
+    image: phonecontent1,
     icon: FiBell,
   },
 ];
@@ -161,26 +162,38 @@ export default function FieldApp() {
 
           {/* PHONE */}
           <div className="hidden md:flex justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{
-                  duration: 0.4,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                <Image
-                  src={active.image}
-                  alt={active.title}
-                  width={320}
-                  height={640}
-                />
-              </motion.div>
-            </AnimatePresence>
+            <div className="relative w-[380px] h-[700px]">
+              {/* PHONE FRAME */}
+              <Image
+                src={phone}
+                alt="Phone frame"
+                fill
+                className="object-contain"
+                priority
+              />
+
+              {/* SCREEN CONTENT ABOVE FRAME */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-[20px] left-[10px] right-[10px] bottom-[10px] 
+                   overflow-hidden z-20"
+                >
+                  <Image
+                    src={active.image}
+                    alt={active.title}
+                    fill
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
+
 
           {/* RIGHT */}
           <motion.div

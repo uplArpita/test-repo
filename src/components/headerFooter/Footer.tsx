@@ -85,9 +85,9 @@ export default function Footer() {
               Company
             </h4>
             <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/how-it-works">How it works</Link></li>
-              <li><Link href="/pricing">Pricing</Link></li>
+              <li><Link href="/" className="transition-colors duration-200 hover:text-[#0000A0]">Home</Link></li>
+              <li><Link href="/how-it-works" className="transition-colors duration-200 hover:text-[#0000A0]">How it works</Link></li>
+              <li><Link href="/pricing" className="transition-colors duration-200 hover:text-[#0000A0]">Pricing</Link></li>
             </ul>
           </motion.div>
 
@@ -96,10 +96,27 @@ export default function Footer() {
             <h4 className={`${PlusJakartaSans.className} mb-4 text-[20px] font-bold text-[#303030]`}>
               Company
             </h4>
-            <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="/#roi-calculator">ROI calculator</Link></li>
-              <li><Link href="#">Book a Demo</Link></li>
+            <ul
+              className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}
+            >
+              <li>
+                <Link
+                  href="/#roi-calculator"
+                  className="transition-colors duration-200 hover:text-[#0000A0]"
+                >
+                  ROI calculator
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#"
+                  className="transition-colors duration-200 hover:text-[#0000A0]"
+                >
+                  Book a Demo
+                </Link>
+              </li>
             </ul>
+
           </motion.div>
 
           {/* Legal */}
@@ -108,8 +125,8 @@ export default function Footer() {
               Legal
             </h4>
             <ul className={`${PlusJakartaSans.className} space-y-3 text-[16px] font-normal text-[#303030]`}>
-              <li><Link href="#">Privacy Policy</Link></li>
-              <li><Link href="#">Terms of Service</Link></li>
+              <li><Link href="#" className="transition-colors duration-200 hover:text-[#0000A0]">Privacy Policy</Link></li>
+              <li><Link href="#" className="transition-colors duration-200 hover:text-[#0000A0]">Terms of Service</Link></li>
             </ul>
           </motion.div>
 
